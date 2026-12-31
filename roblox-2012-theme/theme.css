@@ -1184,7 +1184,20 @@ html.rbx12:not(.rbx12-live) {
     /* friends row */
     .friends-carousel-container { box-sizing: border-box; height: auto !important; min-height: 0 !important; margin: 0 0 12px !important; padding: 8px !important; border: 1px solid var(--line-ccc); overflow: hidden; }
     :is(.friends-carousel-list-container, .friends-carousel-list-container-not-full) { display: flex !important; flex-wrap: nowrap; justify-content: flex-start !important; gap: 0 !important; overflow: hidden; }
-    .friends-carousel-tile { width: 110px !important; text-align: center; }
+    .friends-carousel-tile { width: 110px !important; margin: 0 !important; text-align: center; }
+    /* same tab and box as the game rows above and below it */
+    .react-friends-carousel-container { height: auto !important; }
+    #content .people-list-header { margin: 5px 0 0 !important; border: 0 !important; }
+    #content .people-list-header h2 {
+      position: relative; z-index: 1; height: 31px !important; padding: 6px 16px 0 10px !important; font: bold 16px/19px Arial !important; color: var(--text-333) !important;
+      background: var(--i-tab_white_31h_t1-png) left -62px no-repeat, var(--i-tab_white_31h_t2-png) right -62px no-repeat !important;
+    }
+    #content .people-list-header h2 .friends-count { margin: 0 0 0 5px !important; font: inherit !important; color: inherit !important; }
+    #content .people-list-header .see-all-link-icon { margin-bottom: 6px !important; }
+    .friends-carousel-container { margin-top: -2px !important; border-color: var(--line-aaa); background: var(--bg-fff) var(--i-standardBox_01_bkg-png) top repeat-x; }
+    #wrap .friends-carousel-container :is(.avatar, .avatar-card-link, .avatar-card-image, .thumbnail-2d-container, img) { background: none !important; }
+    #content .add-friends-icon-container { box-sizing: border-box; border: 1px solid var(--line-aaa); background: var(--bg-f2f2f2); }
+    #content .add-friends-icon-container::before { display: none !important; }
   }
 
   /* promo boxes found by content.js */
@@ -1413,7 +1426,8 @@ html.rbx12:not(.rbx12-live) {
   .rbx12-classics .ttl span { display: block; height: 31px; margin-left: 4px; padding: 6px 16px 0 5px; box-sizing: border-box; font: bold 16px/19px Arial; color: var(--text-333); background: var(--i-tab_white_31h_t2-png) right -62px no-repeat; }
   .rbx12-classics .tiles { display: grid; grid-template-columns: repeat(4, 160px); justify-content: space-between; gap: 8px 0; margin-top: -2px; padding: 8px; border: 1px solid var(--line-aaa); background: var(--bg-fff) var(--i-standardBox_01_bkg-png) top repeat-x; }
   .rbx12-classics .tiles a { display: block; width: 160px; overflow: hidden; text-decoration: none !important; }
-  .rbx12-classics img { display: block; width: 160px; height: 100px; object-fit: cover; background: var(--bg-eee); }
+  /* some of these pictures were uploaded with blank edges, so trim a sliver */
+  .rbx12-classics img { display: block; width: 160px; height: 100px; object-fit: cover; object-view-box: inset(3%); background: var(--bg-eee); }
   .rbx12-classics b { display: block; margin-top: 3px; font: bold 12px/15px Arial; color: var(--text-095fb5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rbx12-classics a:hover b { text-decoration: underline; }
   .rbx12-classics a > span { display: block; font: 12px/15px Arial; color: var(--text-f00); }
