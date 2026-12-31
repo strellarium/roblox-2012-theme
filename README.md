@@ -21,6 +21,7 @@ Works in Brave, Chrome, Edge and other Chromium browsers on a computer. I have o
 - **Whole site:** 2012 header, menus, footer, fonts, buttons and boxes, using artwork from the time
 - **Pages:** games, game pages, catalog, items, profiles, friends, groups, inbox, character, inventory, money, settings and login
 - **Builders Club:** Roblox Plus is shown on an old Builders Club page, with today's real plans and prices
+- **Forum:** the Developer Forum is laid out like the 2012 ROBLOX Forum, with its original icons and colors
 - **Avatars:** your avatar and other players' are redrawn standing in the old pose (when you're signed in)
 - **Chat:** styled like the old chat box, and called Party again
 - **Hidden:** things that weren't there yet, like Try On, the 3D button, the shopping cart and events
@@ -41,15 +42,15 @@ To turn the whole theme off, click the extension's icon.
 | ![Games page](screenshots/games.png) | ![Catalog](screenshots/catalog.png) |
 | **Item** | **Game** |
 | ![Item page](screenshots/item.png) | ![Game page](screenshots/game.png) |
-| **Dark catalog** | |
-| ![Dark catalog](screenshots/catalog-dark.png) | |
+| **Dark catalog** | **Forum** |
+| ![Dark catalog](screenshots/catalog-dark.png) | ![Forum](screenshots/forum.png) |
 
 ## Good to know
 
 - It can break when Roblox changes its site. If something looks wrong, open an issue with a screenshot, and cover your personal info first.
 - A few modern things stay because people need them: the header search box, like/dislike votes and the extra catalog filters.
 - Some pages, such as groups, had no 2012 screenshot to copy, so they are a best match.
-- It only runs on roblox.com and Roblox's help site, and only talks to Roblox. It collects nothing.
+- It only runs on roblox.com, Roblox's help site and the Developer Forum, and only talks to Roblox. It collects nothing.
 
 ## Building it yourself
 
@@ -66,5 +67,7 @@ It writes the finished extension to `roblox-2012-theme`. The pictures are in `sr
 - Made by [strellarium](https://github.com/strellarium) with [Claude](https://claude.com/claude-code), Anthropic's AI, which wrote the code
 - [2011-Roblox](https://github.com/Xammand/2011-Roblox) by Xammand (GPL-3.0), for old site artwork and styles
 - [Web Design Museum](https://www.webdesignmuseum.org/gallery/roblox-2012), for 2012 screenshots to compare against
+- The [Internet Archive](https://web.archive.org/), for the 2012 forum's own pages, colors and icons
+- The Roblox Wiki, for the old logo, characters and map in the picture at the top
 
 The code is licensed under [GPL-3.0](LICENSE). Roblox names, logos and original site artwork belong to Roblox Corporation and are not covered by that license.
