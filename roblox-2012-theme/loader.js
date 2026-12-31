@@ -5,7 +5,7 @@
   const file = (name) => chrome.runtime.getURL(name);
   const read = (name) => fetch(file(name) + '?' + Date.now(), { cache: 'no-store' });
   const root = document.documentElement;
-  if (localStorage.getItem('rbx12-off') !== '1' && location.hostname !== 'en.help.roblox.com' && location.pathname !== '/') root.classList.add('rbx12');
+  if (localStorage.getItem('rbx12-off') !== '1' && !/^(en\.help|devforum)\./.test(location.hostname) && location.pathname !== '/') root.classList.add('rbx12');
   const mine = chrome.runtime.getManifest().version;
   let live = mine;
   try {
