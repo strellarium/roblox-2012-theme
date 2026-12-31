@@ -22,7 +22,7 @@ Works in Brave, Chrome, Edge and other Chromium browsers on a computer. I have o
 - **Pages:** games, game pages, catalog, items, profiles, friends, groups, inbox, character, inventory, money, settings and login
 - **Builders Club:** Roblox Plus is shown on an old Builders Club page, with today's real plans and prices
 - **Avatars:** your avatar and other players' are redrawn standing in the old pose (when you're signed in)
-- **Chat:** styled like the old chat box
+- **Chat:** styled like the old chat box, and called Party again
 - **Hidden:** things that weren't there yet, like Try On, the 3D button, the shopping cart and events
 
 ## Settings
@@ -59,7 +59,7 @@ Edit the files in `src`, then run this on Windows:
 powershell -ExecutionPolicy Bypass -File src\build.ps1
 ```
 
-It writes the finished extension to `roblox-2012-theme`.
+It writes the finished extension to `roblox-2012-theme`. The pictures are in `src/sprites.zip`, and the first build unpacks them to `src/img`.
 
 ## Credits and license
 
