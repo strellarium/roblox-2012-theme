@@ -4,7 +4,8 @@
   let root = document.documentElement; // newer pages can replace <html> and <body> outright while loading, so tick() refreshes this
   const OFF_KEY = 'rbx12-off';
   // Terms, privacy and support articles live on a separate help site; links there must point back.
-  const SITE = location.hostname === 'en.help.roblox.com' ? 'https://www.roblox.com' : '';
+  const HELP = location.hostname === 'en.help.roblox.com', FORUM = location.hostname === 'devforum.roblox.com';
+  const SITE = HELP || FORUM ? 'https://www.roblox.com' : '';
   const FAVICON = '%FAVICON%';
 
   // The popup writes to extension storage; a copy in localStorage lets us decide before first paint.
@@ -48,7 +49,8 @@
   const short = (n) => (n >= 1e6 ? Math.floor(n / 1e5) / 10 + 'M+' : n >= 1e4 ? Math.floor(n / 1e3) + 'K+' : n.toLocaleString('en-US'));
 
   function pageType() {
-    if (SITE) return 'help';
+    if (HELP) return 'help';
+    if (FORUM) return 'forum'; // laid out by forum.js
     const p = location.pathname.toLowerCase().replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/)/, '');
     if (/^\/(charts|games)\/?$/.test(p) || /^\/charts\//.test(p)) return 'games';
     if (/^\/catalog\/?$/.test(p)) return 'catalog';
@@ -596,7 +598,7 @@
         const img = h('img', { alt: '' });
         pics.set(String(g.id), img);
         const name = g.name.replace(/\[[^\]]*\]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\s+/g, ' ').trim() || g.name;
-        return h('a', { href: `/games/${g.rootPlaceId}/game`, title: g.name }, img, h('b', {}, name), h('span', {}, `${g.playing.toLocaleString('en-US')} players online`));
+        return h('a', { href: `/games/${g.rootPlaceId}/game`, title: g.name }, img, h('b', {}, name), h('span', {}, `${g.playing.toLocaleString('en-US')} player${g.playing === 1 ? '' : 's'} online`));
       })));
       const t = await getJSON(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${pick.map((g) => g.id).join(',')}&countPerUniverse=1&defaults=true&size=384x216&format=Png&isCircular=false`);
       for (const x of t.data || []) { const u = x.thumbnails && x.thumbnails[0] && x.thumbnails[0].imageUrl; if (u && pics.has(String(x.universeId))) pics.get(String(x.universeId)).src = u; }
@@ -775,7 +777,8 @@
 
   function start() {
     // On the help site only real help pages are themed; its "verify you are human" check is left alone.
-    if (SITE && !document.querySelector('header.header .logo')) return;
+    if (HELP && !document.querySelector('header.header .logo')) return;
+    if (FORUM && !isForum()) return;
     user = readUser();
     if (isLanding()) { whoami().then((u) => location.replace(u ? '/home' : '/charts')); return; }
     root.classList.add('rbx12');
@@ -799,9 +802,10 @@
   }
   // Heavy pages take many seconds to finish, so the header goes in as soon as the page body exists.
   // Pages without Roblox's usual user tag build themselves differently and are left until they are ready.
+  const isForum = () => !!document.querySelector('meta[name="generator"][content^="Discourse"], #main-outlet');
   let begun = false;
   const begin = () => { if (!begun) { begun = true; early.disconnect(); start(); } };
-  const early = new MutationObserver(() => { if (!SITE && document.body && document.querySelector('meta[name="user-data"], meta[name="page-meta"]')) begin(); });
+  const early = new MutationObserver(() => { if (document.body && (FORUM ? isForum() : !SITE && document.querySelector('meta[name="user-data"], meta[name="page-meta"]'))) begin(); });
   if (document.readyState !== 'loading') begin();
   else {
     document.addEventListener('DOMContentLoaded', () => { begin(); tick(); });

@@ -7,11 +7,11 @@
   "action": { "default_title": "ROBLOX 2012", "default_popup": "popup.html" },
   "permissions": ["storage"],
   "web_accessible_resources": [
-    { "resources": ["manifest.json", "theme.css", "content.js"], "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*"] }
+    { "resources": ["manifest.json", "theme.css", "content.js"], "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*", "https://devforum.roblox.com/*"] }
   ],
   "content_scripts": [
     {
-      "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*"],
+      "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*", "https://devforum.roblox.com/*"],
       "css": ["theme.css"],
       "js": ["loader.js"],
       "run_at": "document_start"

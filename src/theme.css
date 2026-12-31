@@ -595,6 +595,11 @@ html.rbx12 {
   #item-details-container .thumbnail-holder, #item-details-container .thumbnail-holder .thumbnail-2d-container { background: #fff !important; }
   .item-details-creator-container, .item-details-creator-container *, #favorites-button * { font-size: 12px !important; }
   #item-list-container-recommendations, #item-list-container-recommendations .item-list-container { background: #fff !important; }
+  /* the same tab-and-box as every other section */
+  :is(#item-list-container-recommendations, #item-list-container-included-items) { margin-top: 12px !important; }
+  :is(#item-list-container-recommendations, #item-list-container-included-items) .item-list-container { padding: 0 !important; }
+  :is(#item-list-container-recommendations, #item-list-container-included-items) .item-list-carousel-title { margin: 0 !important; }
+  :is(#item-list-container-recommendations, #item-list-container-included-items) .item-list-carousel-title ~ * { box-sizing: border-box; margin: 0 !important; padding: 8px 10px !important; border: 1px solid #ccc; }
   #content .item-list-carousel-title h1 {
     display: inline-block !important; font: bold 14px Arial !important; height: 26px !important; padding: 5px 14px 4px 10px !important; margin: 0 !important; box-sizing: border-box;
     background: img(tab_white_26h_t1.png) left top no-repeat, img(tab_white_26h_t2.png) right top no-repeat !important;
@@ -761,6 +766,7 @@ html.rbx12 {
 
   /* ---------- Gift cards ---------- */
   &[data-rbx12="gift"] {
+    #content :is(video, iframe, [class*="radius-"]:not([class*="radius-circle"])) { border-radius: 0 !important; }
     main > header { display: none !important; }
     #container-main { width: 900px !important; max-width: 900px !important; margin: 0 auto !important; padding: 5px 0 25px !important; gap: 14px !important; }
     #container-main section, #container-main > div { max-width: none !important; margin: 0 !important; }
@@ -818,6 +824,9 @@ html.rbx12 {
   .group-profile-header { border: 1px solid #aaa; padding: 8px !important; margin: 5px 0 12px !important; gap: 8px !important; background: #fff img(standardBox_01_bkg.png) top repeat-x !important; }
   #content .profile-header-details-community-name { font: bold 18px Arial !important; color: #000 !important; }
   .group-details .container-header { flex-wrap: wrap; }
+  /* text under a section tab is never cut mid-line or pressed against the tab */
+  #content .badge-data-container .para-overflow { max-height: none !important; height: auto !important; }
+  #content pre.game-description { padding: 6px 6px 12px !important; }
   .group-details .container-header h2, .group-details .container-header h3 { width: fit-content !important; flex: none !important; }
   .profile-header-details-owner-name, .profile-header-details-owner-name a { font-size: 12px !important; }
   .profile-insights-container span { font: 12px Arial !important; color: #555 !important; }
@@ -1202,7 +1211,8 @@ html.rbx12 {
   #item-thumbnail-container-frontend .thumbnail-button-container, .profile-platform-container .thumbnail-button-container, .profile-platform-container [class*="thumbnail-3d"][class*="button"], .avatar-toggle-button { display: none !important; }
   /* the shopping cart came much later; Buy Now does the same job */
   .shopping-cart-btn-container, .shopping-cart-add-remove-btn-container, .item-card-container [class*="add-to-cart"] { display: none !important; }
-  #wrap .rbx12-catbtns button { background: hsl(0, 0%, 94%) !important; color: hsl(0, 0%, 0%) !important; }
+  #wrap .rbx12-catbtns button { background: #efefef !important; color: #000 !important; }
+  &.rbx12-dark #wrap .rbx12-catbtns button { appearance: none; padding: 2px 7px; border: 1px solid hsl(0 0% 40%) !important; background: hsl(0 0% 18%) !important; color: hsl(0 0% 92%) !important; }
   #content #favorites-button .favoriteCount { color: #333 !important; }
   #content #react-login-web-app :is(label, .no-account-text, .signup-option) { color: #333 !important; }
   .catalog-header .icon-expand-arrow { display: inline-block !important; vertical-align: middle !important; position: static !important; width: 0 !important; height: 0 !important; margin: 0 0 0 6px !important; background: none !important; border: 4px solid transparent !important; border-top-color: #333 !important; border-bottom: 0 !important; transform: none !important; }
@@ -1210,6 +1220,7 @@ html.rbx12 {
   /* ---------- group page: announcement like the old shout box, no Events tab ---------- */
   .group-tab#events, .group-announcements-notifications-icon, .announcement-display-reaction-row { display: none !important; }
   #content .group-announcements .group-section-content { background: #fff !important; border: 1px solid #aaa !important; border-radius: 0 !important; padding: 8px 10px !important; }
+  #content .group-announcements-empty-state { box-sizing: border-box; margin: 0 !important; padding: 14px 10px !important; height: auto !important; border: 1px solid #ccc; border-top: 0; background: #fff; }
   #content .announcement-display { gap: 6px !important; }
   #content h2.announcement-display-title { font: bold 14px/18px Arial !important; height: auto !important; }
   #content .group-posts-user-display-avatar-username-link-username { font-size: 12px !important; font-weight: bold !important; }
@@ -1268,12 +1279,274 @@ html.rbx12 {
   .private-message-page [role="tabpanel"]:not(:has(.private-message-row)) :is(p, pre, span, div, a):not(button, button *, .icon) { font-size: 12px !important; line-height: 18px !important; }
   .private-message-page [role="tabpanel"]:not(:has(.private-message-row)) :is(h1, h2, h3, h4, [class*="text-heading"], [class*="text-title-large"]):not(button *) { font: bold 14px/20px Arial !important; margin: 0 0 6px !important; }
 
+  /* ---------- the developer forum, from the 2012 forum's own stylesheet (skins/default/style/default.css) ---------- */
+  &[data-rbx12="forum"] {
+    --header-offset: 10px !important;
+    --primary: hsl(0 0% 0%) !important; --secondary: hsl(0 0% 100%) !important; --tertiary: hsl(210 90% 37%) !important; --quaternary: hsl(210 90% 37%) !important;
+    --header_background: hsl(0 0% 100%) !important; --header_primary: hsl(0 0% 0%) !important; --header_primary-medium: hsl(0 0% 40%) !important;
+    --primary-very-low: hsl(210 100% 96%) !important; --primary-low: hsl(218 88% 92%) !important; --primary-low-mid: hsl(213 74% 85%) !important; --primary-medium: hsl(0 0% 35%) !important; --primary-high: hsl(0 0% 20%) !important; --primary-very-high: hsl(0 0% 7%) !important;
+    --primary-50: hsl(210 100% 97%) !important; --primary-100: hsl(210 100% 96%) !important; --primary-200: hsl(218 88% 92%) !important; --primary-300: hsl(213 74% 85%) !important; --primary-400: hsl(212 46% 70%) !important; --primary-500: hsl(212 30% 50%) !important; --primary-600: hsl(0 0% 40%) !important; --primary-700: hsl(0 0% 33%) !important; --primary-800: hsl(0 0% 22%) !important; --primary-900: hsl(0 0% 12%) !important;
+    --tertiary-low: hsl(210 100% 93%) !important; --tertiary-very-low: hsl(210 100% 96%) !important; --tertiary-medium: hsl(212 46% 70%) !important; --tertiary-high: hsl(212 46% 61%) !important; --tertiary-hover: hsl(217 98% 32%) !important;
+    --secondary-low: hsl(0 0% 20%) !important; --secondary-medium: hsl(0 0% 40%) !important; --secondary-high: hsl(0 0% 55%) !important; --secondary-very-high: hsl(210 100% 96%) !important;
+    --d-hover: hsl(210 100% 93%) !important; --d-selected: hsl(213 74% 85%) !important; --d-selected-hover: hsl(213 74% 80%) !important; --highlight-low: hsl(55 100% 88%) !important; --highlight-bg: hsl(55 100% 88%) !important;
+    --d-border-radius: 0 !important; --d-border-radius-large: 0 !important; --d-button-border-radius: 0 !important; --d-input-border-radius: 0 !important; --content-border-color: hsl(213 74% 85%) !important;
+    --heading-font-family: Verdana, Helvetica, Arial, sans-serif !important; --font-family: Verdana, Helvetica, Arial, sans-serif !important;
+    --fline: #ffffff;
+
+    #rbx12-header { position: absolute; }
+    #main { padding-top: 76px !important; background: #fff !important; min-height: 500px; }
+    &.rbx12-in #main { padding-top: 103px !important; }
+    #main, #main *:not([class*="icon"], code, code *, pre, pre *) { font-family: Verdana, Helvetica, Arial, sans-serif !important; }
+    #main :is(code, code *, pre, pre *) { font-family: "Courier New", Courier, monospace !important; }
+    #main { font-size: 11px; line-height: 1.35; color: #000; }
+    /* today's bars and footers give way to the 2012 ones */
+    .creator-hub-navigation-entrypoint, #creator_hub_dropdown_rbx, #footer_rbx, .powered-by-discourse, .topic-title-rbx-entrypoint, .timeline-container, #topic-progress-wrapper, .topic-map, .skip-links:not(:focus-within), .d-header .title, .d-header .extra-info-wrapper, .sidebar-footer-wrapper { display: none !important; }
+    #skip-links__container { position: absolute; }
+    .gpc-privacy-choices-container { text-align: center; padding: 10px 0; }
+    .gpc-privacy-choices-link { color: #095fb5 !important; font-size: 11px !important; }
+
+    #main-outlet-wrapper { display: block !important; width: 900px !important; max-width: 900px !important; margin: 0 auto !important; padding: 0 !important; }
+    #main-outlet { width: auto !important; max-width: none !important; padding: 0 0 30px !important; margin: 0 !important; }
+    #main-outlet .container { width: auto !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+    #main-outlet .row.full-width { margin: 0 !important; width: auto !important; }
+    #main-outlet :is(a, .btn-link) { color: #095fb5; }
+    #main-outlet :is(.rbx12-ftable, .topic-list, #rbx12-fbar) a:hover { color: #DD6900 !important; text-decoration: underline; }
+
+    /* signed in: notifications and your own menu stay, as a small row at the top right */
+    &.anon .d-header-wrap { display: none !important; }
+    .d-header-wrap { position: relative !important; top: 0 !important; width: 900px; margin: 0 auto !important; z-index: 900 !important; }
+    .d-header { height: 34px !important; min-height: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+    .d-header > .wrap { max-width: none !important; padding: 0 !important; }
+    .d-header .contents { height: 34px !important; display: flex !important; justify-content: flex-end !important; }
+    .d-header-icons .d-icon { width: 16px !important; height: 16px !important; }
+    .d-header-icons .icon { width: 28px !important; height: 28px !important; padding: 4px !important; }
+    .d-header-icons img.avatar { width: 20px !important; height: 20px !important; }
+
+    /* Home / Search / Register, then ROBLOX Forum > group > forum > thread */
+    #rbx12-fbar { padding: 8px 0 12px; font-size: 11px; line-height: 15px; }
+    #rbx12-fbar .mini { text-align: right; height: 15px; }
+    #rbx12-fbar .mini a { display: inline-block; margin-left: 10px; padding-left: 16px; font-size: 10px; color: #013DA4; text-decoration: none; background-position: left center; background-repeat: no-repeat; }
+    #rbx12-fbar .home { background-image: img(forum-home.png); }
+    #rbx12-fbar .find { background-image: img(forum-search.png); }
+    #rbx12-fbar .reg { background-image: img(forum-register.png); }
+    #rbx12-fbar .trail { margin-top: 4px; }
+    #rbx12-fbar .trail a { font-size: 10px; font-weight: bold; color: #095fb5; text-decoration: underline; }
+
+    .list-controls { margin: 0 !important; padding: 0 !important; }
+    .navigation-container { display: flex !important; flex-wrap: wrap; align-items: center !important; gap: 6px 10px; margin: 0 0 4px !important; padding: 0 !important; min-height: 24px; }
+    .navigation-container > * { margin: 0 !important; }
+    .rbx12-fleft:empty { display: none; }
+    .rbx12-newthread, #create-topic { display: block !important; width: 113px !important; height: 24px !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; background: img(forum-newthread.png) no-repeat !important; }
+    #create-topic > * { display: none !important; }
+    .rbx12-fright { margin-left: auto !important; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .rbx12-fright input { box-sizing: border-box; width: 170px; height: 20px; margin: 0 !important; padding: 0 3px; border: 1px solid #777; border-radius: 0; background: #fff; color: #000; font-size: 11px; }
+    .rbx12-fright button { height: 20px; margin: 0; padding: 0 9px; border: 1px solid #777; border-radius: 0; background: #eee; color: #000; font-size: 11px; cursor: pointer; }
+    &[data-rbx12-home] .category-breadcrumb { display: none !important; }
+    &[data-rbx12-home] #navigation-bar { margin-left: auto !important; }
+    .category-breadcrumb { display: flex !important; gap: 4px; padding: 0 !important; }
+    .category-breadcrumb li { margin: 0 !important; }
+    .category-breadcrumb .select-kit-header { min-height: 0 !important; height: 20px !important; box-sizing: border-box; padding: 0 5px !important; border: 1px solid #000 !important; border-radius: 0 !important; background: #DAE7FD !important; color: #000 !important; font-size: 10px !important; font-weight: bold; }
+    .category-breadcrumb .select-kit-header * { color: #000 !important; font-size: 10px !important; line-height: 18px !important; }
+    #navigation-bar { display: flex !important; gap: 0; padding: 0 !important; }
+    #navigation-bar > li { height: 14px; margin: 0 !important; padding: 0 !important; line-height: 14px !important; }
+    #navigation-bar > li + li { border-left: 1px solid #999; margin-left: 7px !important; padding-left: 7px !important; }
+    #navigation-bar > li > a { display: block !important; height: 14px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 11px !important; line-height: 14px !important; font-weight: normal !important; color: #095fb5 !important; text-decoration: underline !important; }
+    #navigation-bar > li > a::after { display: none !important; }
+    #navigation-bar > li > a.active { font-weight: bold !important; color: #000 !important; text-decoration: none !important; }
+
+    /* the table: blue heading, light rows with white lines between them, dark blue edge */
+    .rbx12-ftable, .topic-list { width: 100% !important; margin: 0 0 12px !important; border: 1px solid #013DA4 !important; border-collapse: separate !important; border-spacing: 1px !important; background: #fff !important; table-layout: auto; }
+    :is(.rbx12-ftable, .topic-list) :is(thead, tbody) { border: 0 !important; }
+    :is(.rbx12-ftable, .topic-list) th { height: 25px; box-sizing: content-box; padding: 5px !important; border: 0 !important; background: #6e99c9 !important; color: #fff !important; font-size: 11px !important; font-weight: bold !important; line-height: 14px !important; text-align: center !important; vertical-align: middle !important; }
+    :is(.rbx12-ftable, .topic-list) :is(tr, td) { border: 0 !important; }
+    :is(.rbx12-ftable, .topic-list) tr { background: none !important; box-shadow: none !important; }
+    :is(.rbx12-ftable, .topic-list) td { box-sizing: border-box; padding: 3px !important; font-size: 11px !important; line-height: 15px !important; color: #000 !important; text-align: center; vertical-align: middle !important; }
+    .rbx12-ftable .grp { height: 24px; background: #BDD6F5; text-align: left; }
+    .rbx12-ftable .grp a, .rbx12-ftable .ttl { font-size: 12px; font-weight: bold; color: #013DA4; text-decoration: none; }
+    .rbx12-ftable .row { background: #DDEEFF; }
+    .rbx12-ftable .alt { background: #DFE9FC; font-size: 10px !important; white-space: nowrap; }
+    .rbx12-ftable .ic { width: 40px; vertical-align: top !important; }
+    .rbx12-ftable .ic i { display: block; width: 34px; height: 29px; border-radius: 14px; background: img(forum-folder.png) no-repeat; }
+    .rbx12-ftable .nm { text-align: left; }
+    .rbx12-ftable .n { width: 64px; }
+    .rbx12-ftable .l { width: 150px; }
+    .rbx12-ftable .last { line-height: 14px !important; }
+    :is(.rbx12-ftable, .topic-list) .go { display: inline-block; width: 15px; height: 10px; margin-left: 2px; vertical-align: middle; background: img(forum-go.png) no-repeat; }
+    &[data-rbx12-findex] :is(.category-list, .muted-categories) { display: none !important; }
+
+    .topic-list { table-layout: fixed !important; }
+    .topic-list th button { all: unset; color: inherit; font: inherit; cursor: pointer; }
+    .topic-list th * { font-size: 11px !important; color: #fff !important; }
+    .topic-list th.default { width: auto !important; }
+    .topic-list th.default > span:not(.bulk-select-topics), .topic-list th.activity > * { display: block !important; width: 100% !important; padding: 0 !important; text-align: center !important; line-height: 0 !important; }
+    .topic-list th.default > span:not(.bulk-select-topics) { font-size: 0 !important; }
+    :is(.topic-list th.default, .topic-list th.activity) > *::after { display: block; line-height: 14px; }
+    .topic-list th.default > span:not(.bulk-select-topics)::after { content: "Thread"; font-size: 11px; }
+    .topic-list :is(th, td).posters { width: 120px !important; max-width: none !important; }
+    .topic-list th.posters > * { display: none !important; }
+    .topic-list th.posters::after { content: "Started By"; }
+    .topic-list :is(th, td):is(.posts, .views) { width: 62px !important; max-width: none !important; }
+    .topic-list :is(th, td).activity { width: 150px !important; max-width: none !important; }
+    .topic-list th.activity > * { font-size: 0 !important; }
+    .topic-list th.activity > *::after { content: "Last Post"; font-size: 11px; }
+    .topic-list th .d-icon { display: none !important; }
+    .topic-list td.main-link { height: 31px; padding-left: 36px !important; text-align: left; overflow-wrap: anywhere;
+      background: linear-gradient(var(--fline), var(--fline)) 31px 0 / 1px 100% no-repeat, img(forum-topic.png) 3px 50% no-repeat, #DDEEFF !important; }
+    .topic-list tr:has(td.posts.heatmap-high) td.main-link { background: linear-gradient(var(--fline), var(--fline)) 31px 0 / 1px 100% no-repeat, img(forum-popular.png) 3px 50% no-repeat, #DDEEFF !important; }
+    .topic-list tr.pinned td.main-link { background: linear-gradient(var(--fline), var(--fline)) 31px 0 / 1px 100% no-repeat, img(forum-pinned.png) 3px 50% no-repeat, #DDEEFF !important; }
+    .topic-list td:not(.main-link) { background: #DFE9FC !important; }
+    .topic-list .link-top-line { display: block; font-size: 11px !important; line-height: 15px !important; }
+    .topic-list .main-link a.title { padding: 0 !important; font-size: 11px !important; font-weight: bold !important; color: #095fb5 !important; text-decoration: underline; }
+    .topic-list .main-link a.title:visited { font-weight: normal !important; color: #013DA4 !important; }
+    .topic-list :is(.topic-statuses, .topic-excerpt, .link-bottom-line) { display: none !important; }
+    .topic-list .badge-notification { font-size: 9px !important; padding: 0 4px !important; line-height: 13px !important; }
+    .topic-list td.posters { display: table-cell !important; text-align: left; height: auto !important; padding: 3px 6px !important; overflow: hidden; text-overflow: ellipsis; }
+    .topic-list td.posters > a:not(.rbx12-by) { display: none !important; }
+    .topic-list .rbx12-by { font-size: 10px; color: #095fb5; text-decoration: underline; overflow-wrap: anywhere; }
+    .topic-list td:is(.posts, .views) :is(a, span) { display: inline !important; padding: 0 !important; font-size: 10px !important; font-weight: normal !important; color: #000 !important; }
+    .topic-list td.activity a.post-activity { display: none !important; }
+    .topic-list .rbx12-last { display: block; padding: 0 !important; font-size: 10px; line-height: 13px; }
+    .topic-list .rbx12-last a { display: inline !important; float: none !important; margin: 0; padding: 0 !important; width: auto; line-height: 13px !important; }
+    .topic-list .rbx12-last .go { display: inline-block !important; width: 15px !important; height: 10px !important; margin-left: 2px; vertical-align: middle; }
+    .topic-list tr:is(.last-visit, .visited) td { opacity: 1 !important; }
+    .topic-list .topic-list-item-separator td { background: #BDD6F5 !important; }
+    .more-topics__container { margin-top: 18px !important; padding: 0 !important; }
+    :is(.more-topics__container, .suggested-topics, .topic-list-bottom, .category-heading) :is(h2, h3, .suggested-topics-title) { margin: 0 0 6px !important; font-size: 12px !important; font-weight: bold !important; line-height: 16px !important; color: #000 !important; }
+    .more-topics__browse-more { font-size: 11px !important; font-weight: normal !important; }
+    .topic-list-bottom { padding: 0 !important; font-size: 11px; }
+    .topic-timer-info, .topic-timer-info * { border: 0 !important; margin: 0 !important; font-size: 11px !important; font-weight: normal !important; line-height: 15px !important; }
+    .topic-timer-info { padding: 8px 0 0 !important; }
+    .search-results { padding: 0 0 16px !important; }
+    .footer-message { padding: 4px 0 !important; font-size: 11px !important; }
+
+    /* a thread */
+    #topic-title:not(:has(input)) { display: none !important; }
+    #main-outlet .posts .row, #main-outlet .posts .topic-area { width: 100% !important; max-width: none !important; margin: 0 !important; float: none !important; }
+    .container.posts { display: block !important; }
+    .posts-wrapper { border: 1px solid #013DA4; background: #fff; padding: 1px; }
+    #rbx12-fhead .jump { height: 20px; padding: 0 6px; background: #BDD6F5; line-height: 20px; text-align: right; }
+    #rbx12-fhead .jump a { font-weight: bold; text-decoration: underline; color: #095fb5; }
+    #rbx12-fhead .cols { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1px; margin-top: 1px; }
+    #rbx12-fhead .cols span { display: block; padding: 10px 6px; background: #6e99c9; color: #fff; font-weight: bold; line-height: 15px; text-align: center; overflow-wrap: anywhere; }
+    .topic-post { margin: 0 !important; padding: 0 !important; }
+    .topic-post article { border: 0 !important; margin: 0 !important; padding: 0 !important; }
+    .topic-post .post__row { display: grid !important; grid-template-columns: 150px minmax(0, 1fr); gap: 1px; padding: 1px 0 0 !important; margin: 0 !important; background: #fff; }
+    .topic-post .post__row > * { grid-column: 1 / -1; min-width: 0; }
+    .topic-post .post__row > .topic-avatar { grid-column: 1; position: static !important; box-sizing: border-box; float: none !important; width: auto !important; margin: 0 !important; padding: 4px !important; border: 0 !important; background: #DDEEFF; }
+    .topic-post .post__row > .topic-body { grid-column: 2; box-sizing: border-box; float: none !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 3px !important; border: 0 !important; background: #DDEEFF; }
+    .topic-post:nth-child(even) .post__row > :is(.topic-avatar, .topic-body) { background: #DAE7FD; }
+    .topic-avatar > .post-avatar, .topic-post .topic-meta-data .names, .topic-meta-data .read-state { display: none !important; }
+    .rbx12-who { font-size: 10px; line-height: 14px; overflow-wrap: anywhere; }
+    .rbx12-who .nm { font-size: 11px; font-weight: bold; }
+    .rbx12-who .nm i { display: inline-block; width: 7px; height: 7px; margin-right: 4px; background: img(forum-offline.png) no-repeat; }
+    .rbx12-who .nm a { color: #095fb5; text-decoration: underline; }
+    .rbx12-who .pic { display: block; width: 110px; height: 110px; margin: 3px 0; }
+    .rbx12-who .pic img { display: block; width: 110px !important; height: 110px !important; object-fit: contain; border-radius: 0 !important; }
+    .topic-meta-data { display: flex !important; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 0 0 4px !important; padding: 3px !important; background: #DFE9FC; }
+    .rbx12-re { flex: 1; min-width: 0; line-height: 14px; overflow-wrap: anywhere; }
+    .rbx12-re b { display: block; font-size: 11px; }
+    .rbx12-re span { font-size: 10px; }
+    .post-infos { display: flex !important; align-items: center; gap: 8px; flex: none; margin: 0 !important; font-size: 10px !important; line-height: 14px !important; }
+    .post-infos .post-date { display: none !important; }
+    .post-infos * { font-size: 10px !important; }
+    .post-infos .avatar { width: 14px !important; height: 14px !important; border-radius: 0 !important; }
+    .post-infos .btn { padding: 0 !important; min-height: 0 !important; }
+    .topic-body .post__contents { margin: 0 !important; padding: 0 3px !important; }
+    .cooked { padding: 2px 0 8px !important; font-size: 11px !important; line-height: 1.45 !important; color: #000 !important; overflow-wrap: anywhere; }
+    .cooked :is(p, li, td, th, blockquote, div, summary, aside) { font-size: 11px !important; line-height: 1.45 !important; }
+    .cooked p { margin: 0 0 9px !important; }
+    .cooked :is(h1, h2) { margin: 12px 0 5px !important; font-size: 14px !important; line-height: 18px !important; color: #000 !important; }
+    .cooked :is(h3, h4, h5, h6) { margin: 9px 0 4px !important; font-size: 12px !important; line-height: 16px !important; color: #000 !important; }
+    .cooked a:not(.mention, .hashtag-cooked, .lightbox) { color: #095fb5 !important; text-decoration: underline; }
+    .cooked :is(a.mention, a.hashtag-cooked, a.mention-group) { padding: 0 !important; background: none !important; color: #095fb5 !important; font-weight: bold; }
+    .cooked a.anchor { display: none !important; }
+    .cooked :is(blockquote, aside.quote .title, aside.onebox) { border: 0 !important; background: #fff !important; }
+    .cooked :is(blockquote, aside.quote, aside.onebox) { box-shadow: none !important; }
+    .cooked > blockquote, .cooked aside.quote, .cooked aside.onebox { border: 1px solid #6e99c9 !important; margin: 0 0 9px !important; }
+    .cooked blockquote { padding: 6px 8px !important; }
+    .cooked aside.quote .title { padding: 5px 8px 0 !important; color: #000 !important; }
+    .cooked aside.quote blockquote { margin: 0 !important; }
+    .cooked :is(img, video, iframe) { max-width: 100% !important; }
+    .cooked img:not(.emoji, .avatar, .site-icon) { height: auto; }
+    .cooked img.emoji { width: 14px !important; height: 14px !important; vertical-align: text-bottom; }
+    .cooked pre, .cooked pre code { background: #fff !important; color: #000 !important; font-size: 12px !important; }
+    .cooked pre { border: 1px solid #6e99c9 !important; }
+    .cooked :not(pre) > code { padding: 0 2px !important; background: #fff !important; color: #000 !important; font-size: 12px !important; }
+    .cooked .badge-notification.clicks { display: none !important; }
+    .cooked a[data-clicks]::after { display: none !important; }
+    .cooked hr { margin: 8px 0 !important; border: 0 !important; border-top: 1px solid #6e99c9 !important; }
+    .cooked .lightbox-wrapper .meta { display: none !important; }
+
+    .post-menu-area { margin: 0 !important; }
+    .post-controls { display: block !important; margin: 0 !important; font-size: 10px !important; color: #000 !important; }
+    .post-controls .actions { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 4px; }
+    .post-controls .btn { min-height: 0 !important; height: 18px !important; padding: 0 4px !important; font-size: 10px !important; line-height: 18px !important; }
+    .post-controls .btn, .post-controls .btn .d-icon { color: #555 !important; }
+    .post-controls .btn .d-icon { width: 12px !important; height: 12px !important; }
+    .post-controls .double-button, .post-controls .actions > :first-child { margin-left: 0 !important; padding-left: 0 !important; }
+    .post-menu-area, .post__menu-area, .post-controls, .post-controls > *, .post-controls .actions { padding: 0 !important; }
+    .post-controls .show-replies { margin: 0 0 3px !important; padding: 0 3px !important; }
+    .rbx12-reply { order: -1; display: block; width: 77px; height: 18px; margin-right: 6px; background: img(forum-reply.png) no-repeat; }
+    .post-controls .actions > .btn.reply, .post-controls .post-action-menu__reply { order: -1; width: 77px !important; height: 18px !important; padding: 0 !important; border: 0 !important; background: img(forum-reply.png) no-repeat !important; }
+    .post-controls :is(.btn.reply, .post-action-menu__reply) > * { display: none !important; }
+    .embedded-posts { box-sizing: border-box; width: auto !important; margin: 4px 0 !important; border: 1px solid #6e99c9 !important; background: #fff !important; }
+    .small-action { display: flex; margin: 1px 0 0 !important; padding: 4px 8px !important; border: 0 !important; background: #BDD6F5; font-size: 10px !important; max-width: none !important; width: auto !important; box-sizing: border-box; }
+    .small-action .topic-avatar { position: static !important; display: block !important; width: auto !important; margin: 0 6px 0 0 !important; padding: 0 !important; border: 0 !important; }
+    .small-action .topic-avatar .d-icon { width: 14px !important; height: 14px !important; }
+    .small-action .small-action-desc { padding: 0 !important; border: 0 !important; font-size: 10px !important; }
+    .small-action p { margin: 2px 0 0 !important; }
+    .small-action .small-action-custom-message { margin: 0 !important; padding: 0 !important; }
+    .small-action .small-action-desc :is(p, a, span, .small-action-contents) { font-size: 10px !important; }
+    .small-action img.avatar { width: 14px !important; height: 14px !important; }
+    .time-gap { margin: 1px 0 0 !important; padding: 3px 8px !important; border: 0 !important; background: #BDD6F5; font-size: 10px !important; max-width: none !important; }
+    .time-gap .topic-avatar { display: none !important; }
+    .time-gap .small-action-desc { padding: 0 !important; font-size: 10px !important; text-transform: none !important; }
+    #topic-footer-buttons { max-width: none !important; margin: 10px 0 !important; padding: 0 !important; border: 0 !important; }
+    #topic-footer-buttons + br { display: none; }
+
+    /* everything else: plain 2012 buttons, boxes and fields */
+    #main .btn:not(.btn-flat, .btn-transparent, .no-text, .rbx12-newthread, #create-topic, .reply, .post-action-menu__reply), .d-modal .btn-primary { padding: 3px 10px !important; border: 1px solid #777 !important; border-radius: 0 !important; background: #fff !important; color: #333 !important; font-size: 11px !important; line-height: 15px !important; min-height: 0 !important; }
+    #main .btn:not(.btn-flat, .btn-transparent, .no-text, .rbx12-newthread, #create-topic, .reply, .post-action-menu__reply):hover { background: #6e99c9 !important; border-color: #000 !important; color: #fff !important; }
+    #main .btn:not(.btn-flat, .no-text) .d-icon { color: inherit !important; }
+    :is(.user-card, .group-card, .fk-d-menu__inner-content, .menu-panel, .select-kit-body, .d-modal__container, #reply-control) { border-radius: 0 !important; }
+    #main img.avatar { border-radius: 0 !important; }
+    .search-container { padding: 0 !important; font-size: 11px; }
+    .search-container .search-header, .search-container .search-advanced-sidebar { background: #DDEEFF !important; }
+    .search-container .search-header { padding: 10px !important; border: 1px solid #013DA4; }
+    .search-container :is(.search-advanced, .search-results, .search-info, .search-bar, .search-context, .search-filters) { max-width: none !important; }
+    .search-container .search-advanced { padding: 0 !important; }
+    .search-container .search-info { margin: 8px 0 !important; padding: 0 !important; border: 0 !important; }
+    #main :is(input, textarea, select):not([type="checkbox"], [type="radio"]), #reply-control :is(input, textarea) { border-radius: 0 !important; }
+    .search-results .fps-result { margin: 0 0 1px !important; padding: 6px !important; background: #DDEEFF; max-width: none !important; }
+    .search-results .topic-title { font-size: 12px !important; font-weight: bold; }
+    .search-results .blurb { font-size: 11px !important; line-height: 15px !important; }
+    .evidon-banner { box-sizing: border-box; padding: 10px calc(50% - 450px) !important; border-top: 1px solid #013DA4; background: #DDEEFF !important; }
+    .evidon-banner, .evidon-banner * { color: #000 !important; font-family: Verdana, Helvetica, Arial, sans-serif !important; font-size: 11px !important; line-height: 15px !important; }
+    .evidon-banner .evidon-banner-title { margin: 0 0 4px !important; padding: 0 !important; text-align: left !important; font-weight: bold !important; }
+    .evidon-banner .evidon-banner-message { margin: 0 0 8px !important; padding: 0 !important; width: auto !important; max-width: none !important; text-align: left !important; }
+    .evidon-banner :is(a, .evidon-consent-link) { color: #095fb5 !important; text-decoration: underline; }
+    .evidon-banner button { position: static !important; float: none !important; display: inline-block !important; width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 6px 0 0 !important; padding: 3px 10px !important; border: 1px solid #777 !important; border-radius: 0 !important; background: #fff !important; text-decoration: none !important; vertical-align: top; }
+    #main-outlet :is(h1, h2, h3) { font-size: 14px; }
+  }
+  &[data-rbx12="forum"].rbx12-dark {
+    --primary: hsl(0 0% 90%) !important; --secondary: hsl(0 0% 12%) !important; --tertiary: hsl(209 75% 66%) !important; --quaternary: hsl(209 75% 66%) !important;
+    --header_background: hsl(0 0% 12%) !important; --header_primary: hsl(0 0% 90%) !important; --header_primary-medium: hsl(0 0% 60%) !important;
+    --primary-very-low: hsl(212 25% 15%) !important; --primary-low: hsl(212 25% 20%) !important; --primary-low-mid: hsl(212 25% 30%) !important; --primary-medium: hsl(0 0% 65%) !important; --primary-high: hsl(0 0% 78%) !important; --primary-very-high: hsl(0 0% 88%) !important;
+    --primary-50: hsl(212 25% 14%) !important; --primary-100: hsl(212 25% 15%) !important; --primary-200: hsl(212 25% 20%) !important; --primary-300: hsl(212 25% 26%) !important; --primary-400: hsl(212 25% 36%) !important; --primary-500: hsl(212 20% 50%) !important; --primary-600: hsl(0 0% 62%) !important; --primary-700: hsl(0 0% 70%) !important; --primary-800: hsl(0 0% 80%) !important; --primary-900: hsl(0 0% 88%) !important;
+    --tertiary-low: hsl(212 25% 22%) !important; --tertiary-very-low: hsl(212 25% 16%) !important; --tertiary-medium: hsl(212 30% 45%) !important; --tertiary-high: hsl(212 46% 61%) !important; --tertiary-hover: hsl(209 75% 74%) !important;
+    --secondary-low: hsl(0 0% 80%) !important; --secondary-medium: hsl(0 0% 60%) !important; --secondary-high: hsl(0 0% 45%) !important; --secondary-very-high: hsl(212 25% 16%) !important;
+    --d-hover: hsl(212 25% 20%) !important; --d-selected: hsl(212 25% 26%) !important; --d-selected-hover: hsl(212 25% 30%) !important; --highlight-low: hsl(50 45% 22%) !important; --highlight-bg: hsl(50 45% 22%) !important; --content-border-color: hsl(212 25% 26%) !important;
+    --fline: hsl(0 0% 12%);
+    .go { filter: invert(1) hue-rotate(180deg); }
+  }
   /* ---------- dark version: colors and artwork are switched by build.ps1, this is what is left ---------- */
   &.rbx12-dark { color-scheme: dark; }
   &.rbx12-dark :is(.playing-counts-label, .rbx12-classics a > span) { color: #ff5c5c !important; }
   &.rbx12-dark :is(.private-message-page, #settings-container#settings-container) .icon[class*="icon-"]:not([class*="verified"], [class*="roblox-plus"]) { background-color: hsl(0 0% 80%) !important; }
   &.rbx12-dark #content [data-rbx12-menu] { background: hsl(0 0% 12%) !important; }
   /* black items would vanish on a black tile */
+  &.rbx12-dark :is(#item-thumbnail-container-frontend, .item-details-thumbnail-container):is(*, #content) { background: hsl(0 0% 27%) !important; }
+  &.rbx12-dark #content :is(#item-thumbnail-container-frontend, .item-details-thumbnail-container) .thumbnail-2d-container { background: hsl(0 0% 27%) !important; }
   &.rbx12-dark :is(.item-card-thumb-container-inner, .item-card-thumb-container, .rbx12-outfit img), &.rbx12-dark .item-card-thumb-container .thumbnail-2d-container { background: hsl(0 0% 27%) !important; }
   #settings-container .settings-left-navigation { display: block !important; }
   &.rbx12-dark :is(.icon-robux-tile, [class*="icon-robux"]) { filter: brightness(1.6); }

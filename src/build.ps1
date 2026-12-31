@@ -48,7 +48,7 @@ $css = [regex]::Replace($css, 'img\(([\w.-]+\.\w+)\)', { param($m) 'var(--i-' + 
 # loader.js swaps this scope when it applies a newer theme.css to a browser that started with an older one.
 $css = "html.rbx12 {`n$vars`n}`n$css".Replace("html.rbx12 {", "html.rbx12:not(.rbx12-live) {")
 [IO.File]::WriteAllText("$out\theme.css", $css, $utf8)
-$js = [IO.File]::ReadAllText("$src\content.js").Replace('%FAVICON%', (Get-DataUri 'favicon.ico')) + "`n" + [IO.File]::ReadAllText("$src\avatar.js")
+$js = [IO.File]::ReadAllText("$src\content.js").Replace('%FAVICON%', (Get-DataUri 'favicon.ico')) + "`n" + [IO.File]::ReadAllText("$src\avatar.js") + "`n" + [IO.File]::ReadAllText("$src\forum.js")
 [IO.File]::WriteAllText("$out\content.js", $js, $utf8)
 Copy-Item "$src\loader.js", "$src\popup.html", "$src\popup.js", "$src\icon128.png" $out
 # Written last, so a browser never sees a new version with old files.
