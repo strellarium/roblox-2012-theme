@@ -63,6 +63,7 @@ It writes the finished extension to `roblox-2012-theme`. The pictures are in `sr
 
 ## Credits and license
 
+- Made by [strellarium](https://github.com/strellarium) with [Claude](https://claude.com/claude-code), Anthropic's AI, which wrote the code
 - [2011-Roblox](https://github.com/Xammand/2011-Roblox) by Xammand (GPL-3.0), for old site artwork and styles
 - [Web Design Museum](https://www.webdesignmuseum.org/gallery/roblox-2012), for 2012 screenshots to compare against
 
