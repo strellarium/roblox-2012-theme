@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ROBLOX 2012",
+  "version": "1.0.0",
+  "description": "Makes roblox.com look like it did in 2012, using the original 2012 sprites and styles.",
+  "icons": { "128": "icon128.png" },
+  "action": { "default_title": "ROBLOX 2012", "default_popup": "popup.html" },
+  "permissions": ["storage"],
+  "web_accessible_resources": [
+    { "resources": ["manifest.json", "theme.css", "content.js"], "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*"] }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.roblox.com/*", "https://web.roblox.com/*", "https://en.help.roblox.com/*"],
+      "css": ["theme.css"],
+      "js": ["loader.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
