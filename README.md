@@ -70,7 +70,7 @@ You need a computer with Brave, Chrome, Edge or another Chromium browser. It tak
 | Character page | Picture buttons for the wardrobe, a Faces button, a button that resets your pose, and more hats and hairs at once |
 | Builders Club | Roblox Plus on an old Builders Club page, with today's real plans and prices |
 | Forum | The Developer Forum laid out like the ROBLOX Forum, with its original icons and colors |
-| Avatars | Your avatar and other players' in the old standing pose, once you're signed in |
+| Avatars | Your avatar and other players' in the old standing pose, once you're signed in. A button on each profile shows their real avatar |
 | Chat | The old chat box, called Party again |
 
 It also hides newer things that weren't there in 2012, like Try On, the 3D button, the shopping cart and events.
