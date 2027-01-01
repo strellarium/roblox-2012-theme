@@ -22,6 +22,10 @@ Same pages, same day. Roblox as it is now on the left, and with the theme on the
 
 ![Roblox Developer Forum now and as the old ROBLOX Forum](screenshots/compare-forum.png)
 
+Profiles are built from the real May 2012 profile page, with the original ROBLOX badges:
+
+![A Roblox profile with the 2012 theme, with Active Places and ROBLOX Badges](screenshots/profile.png)
+
 The plain screenshots are in the [screenshots folder](screenshots).
 
 ## How to install
@@ -60,7 +64,10 @@ You need a computer with Brave, Chrome, Edge or another Chromium browser. It tak
 | Header and menus | The 2012 logo, blue menu bar, message and friend counters, ROBUX and Tix |
 | Games | Small tiles with red player counts, and a sidebar with the old genres |
 | Catalog and items | The 2012 catalog, item pages and Limited labels |
-| Profiles, friends, groups, inbox, inventory, money, settings | Rebuilt with 2012 boxes and tabs |
+| My ROBLOX | Three columns: your character and best friends, games, and recently played |
+| Profiles | Active Places, ROBLOX Badges, Player Badges, Favorites and Stuff, as in 2012 |
+| Friends, groups, inbox, inventory, money, settings | Rebuilt with 2012 boxes and tabs |
+| Character page | Picture buttons for the wardrobe, a Faces button, a button that resets your pose, and more hats and hairs at once |
 | Builders Club | Roblox Plus on an old Builders Club page, with today's real plans and prices |
 | Forum | The Developer Forum laid out like the ROBLOX Forum, with its original icons and colors |
 | Avatars | Your avatar and other players' in the old standing pose, once you're signed in |
@@ -85,7 +92,7 @@ Click the gear at the top right of Roblox.
 No. It's an unofficial fan project, not made by, endorsed by or connected to Roblox Corporation.
 
 **Does it change the games or the Roblox app?**
-No, only the website in your browser. Nobody else sees it.
+The look is only in your browser, so nobody else sees it. Two things on the Character page do change your avatar for everyone, and only when you click them: **Reset to Default Pose**, and wearing extra hats or a second hair. Roblox allows two hairs and ten accessories in total.
 
 **Does it collect anything?**
 No. It runs only on roblox.com, Roblox's help site and the Developer Forum, and it only talks to Roblox. All the code is here to read.
@@ -114,7 +121,8 @@ The finished extension goes to `roblox-2012-theme`. The pictures are in `src/spr
 - Made by [strellarium](https://github.com/strellarium) with [Claude](https://claude.com/claude-code), Anthropic's AI, which wrote the code
 - [2011-Roblox](https://github.com/Xammand/2011-Roblox) by Xammand (GPL-3.0), for old site artwork and styles
 - [Web Design Museum](https://www.webdesignmuseum.org/gallery/roblox-2012), for 2012 screenshots to compare against
-- The [Internet Archive](https://web.archive.org/), for the 2012 forum's pages, colors and icons
+- The [Internet Archive](https://web.archive.org/), for the 2012 forum and profile pages, and the original badges and icons
+- [roblox-avatar-thumbnail-reset](https://github.com/Sobxdzz/roblox-avatar-thumbnail-reset) by Sobxdzz, for how the pose reset works
 - The Roblox Wiki, for the old logo, characters and maps in the pictures
 
 The code is licensed under [GPL-3.0](LICENSE). Roblox names, logos and original site artwork belong to Roblox Corporation and are not covered by that license.
