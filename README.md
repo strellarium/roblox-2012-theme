@@ -10,20 +10,19 @@ It's a browser extension that restyles the real roblox.com. You use your own acc
 
 ## Before and after
 
-Same pages, same day. Click a picture to see it full size.
+Same pages, same day. Roblox as it is now on the left, and with the theme on the right. Click a picture to see it full size.
 
-| Roblox now | With the theme |
-|:---:|:---:|
-| **Games** | |
-| ![Roblox games page today](screenshots/now-games.png) | ![Games page with the 2012 theme](screenshots/games.png) |
-| **Catalog** | |
-| ![Roblox Marketplace today](screenshots/now-catalog.png) | ![Old Roblox catalog with the 2012 theme](screenshots/catalog.png) |
-| **A game page** | |
-| ![Roblox game page today](screenshots/now-game.png) | ![Game page with the 2012 theme](screenshots/game.png) |
-| **An item** | |
-| ![Roblox item page today](screenshots/now-item.png) | ![Item page with the 2012 theme](screenshots/item.png) |
-| **The forum** | |
-| ![Roblox Developer Forum today](screenshots/now-forum.png) | ![Developer Forum as the old ROBLOX Forum](screenshots/forum.png) |
+![Roblox games page now and with the 2012 theme](screenshots/compare-games.png)
+
+![Roblox Marketplace now and as the old 2012 catalog](screenshots/compare-catalog.png)
+
+![Roblox game page now and with the 2012 theme](screenshots/compare-game.png)
+
+![Roblox item page now and with the 2012 theme](screenshots/compare-item.png)
+
+![Roblox Developer Forum now and as the old ROBLOX Forum](screenshots/compare-forum.png)
+
+The plain screenshots are in the [screenshots folder](screenshots).
 
 ## How to install
 
@@ -78,7 +77,7 @@ Click the gear at the top right of Roblox.
 - **Classic only** is on to begin with. Recommendations show games made before 2017, and copycat items are hidden from the catalog. You can still search for and play anything.
 - **Dark version** is for night time. The 2012 site never had one, so this is a guess at how it might have looked.
 
-![The catalog in the dark version](screenshots/catalog-dark.png)
+![The catalog in the light and dark versions](screenshots/compare-dark.png)
 
 ## Questions
 
@@ -116,6 +115,6 @@ The finished extension goes to `roblox-2012-theme`. The pictures are in `src/spr
 - [2011-Roblox](https://github.com/Xammand/2011-Roblox) by Xammand (GPL-3.0), for old site artwork and styles
 - [Web Design Museum](https://www.webdesignmuseum.org/gallery/roblox-2012), for 2012 screenshots to compare against
 - The [Internet Archive](https://web.archive.org/), for the 2012 forum's pages, colors and icons
-- The Roblox Wiki, for the old logo, characters and map in the picture at the top
+- The Roblox Wiki, for the old logo, characters and maps in the pictures
 
 The code is licensed under [GPL-3.0](LICENSE). Roblox names, logos and original site artwork belong to Roblox Corporation and are not covered by that license.
