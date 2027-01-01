@@ -397,8 +397,9 @@
     'Avatar Editor': 'Character Customizer', Charts: 'Games', Marketplace: 'Catalog', Communities: 'Groups', Community: 'Group', 'My Communities': 'My Groups', 'Create Community': 'Create Group', Connections: 'Friends', 'Add Connection': 'Send Friend Request',
     'Add Friend': 'Send Friend Request', Robux: 'ROBUX', 'Buy Robux': 'Buy ROBUX', Experiences: 'Places', Creations: 'Active Places',
     'Continue Playing': 'Recently Played Games', 'Join Community': 'Join Group', Buy: 'Buy Now',
+    'Back to Community': 'Back to Group', 'Community Funds:': 'Group Funds:', 'Community Funds': 'Group Funds', 'Community Tier': 'Group Tier', 'Community Icon': 'Group Icon', 'Community Profile': 'Group Profile',
   };
-  const LABELS = '#content h1, #content h2, #content h2 a, #content h1 a, #content h3, #content .rbx-tab-heading span, #content button, #content button span, #content a[class*="btn-"], #content a[class*="btn-"] span, .groups-list-new span, .groups-list-new a, .groups-list-new a span';
+  const LABELS = '#content h1, #content h2, #content h2 a, #content h1 a, #content h3, #content .rbx-tab-heading span, #content button, #content button span, #content a[class*="btn-"], #content a[class*="btn-"] span, .groups-list-new span, .groups-list-new a, .groups-list-new a span, .configure-group .menu-text, .configure-group > .container-header .text-label > span';
   const SKIP = '.groups-list-item, .game-name, .item-details-name-row, [id^="rbx12"], .rbx12-side, .profile-header-details-community-name';
   function reword() {
     for (const el of document.querySelectorAll(LABELS)) {

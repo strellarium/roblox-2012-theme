@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ROBLOX 2012",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Makes roblox.com look like it did in 2012, using the original 2012 sprites and styles.",
   "icons": { "128": "icon128.png" },
   "action": { "default_title": "ROBLOX 2012", "default_popup": "popup.html" },
