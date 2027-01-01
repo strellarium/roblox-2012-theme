@@ -6,7 +6,7 @@ New-Item -ItemType Directory -Force $out | Out-Null
 # The pictures are kept in sprites.zip; the first build unpacks them to src\img.
 if (-not (Test-Path "$src\img")) { Expand-Archive "$src\sprites.zip" $src }
 $utf8 = New-Object Text.UTF8Encoding $false
-$mime = @{ '.png' = 'image/png'; '.gif' = 'image/gif'; '.ico' = 'image/x-icon' }
+$mime = @{ '.png' = 'image/png'; '.gif' = 'image/gif'; '.ico' = 'image/x-icon'; '.svg' = 'image/svg+xml' }
 function Get-DataUri($name) {
   $p = Join-Path $src "img\$name"
   'data:' + $mime[[IO.Path]::GetExtension($p).ToLower()] + ';base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($p))
