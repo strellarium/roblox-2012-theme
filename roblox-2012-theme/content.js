@@ -663,6 +663,8 @@
     'Continue Playing': 'Recently Played Games', 'Join Community': 'Join Group', Buy: 'Buy Now',
     'Back to Community': 'Back to Group', 'Community Funds:': 'Group Funds:', 'Community Funds': 'Group Funds', 'Community Tier': 'Group Tier', 'Community Icon': 'Group Icon', 'Community Profile': 'Group Profile',
   };
+  // the 2012 wardrobe's own names
+  const MENU_WORDS = { Head: 'Hats', Face: 'Face Items', Torso: 'Torsos', 'Left Arms': 'L Arms', 'Right Arms': 'R Arms', 'Left Legs': 'L Legs', 'Right Legs': 'R Legs' };
   const LABELS = '#content h1, #content h2, #content h2 a, #content h1 a, #content h3, #content .rbx-tab-heading span, #content button, #content button span, #content a[class*="btn-"], #content a[class*="btn-"] span, .groups-list-new span, .groups-list-new a, .groups-list-new a span, .configure-group .menu-text, .configure-group > .container-header .text-label > span';
   const SKIP = '.groups-list-item, .game-name, .item-details-name-row, [id^="rbx12"], .rbx12-side, .profile-header-details-community-name';
   function reword() {
@@ -677,6 +679,10 @@
         const t = el.childNodes.length === 1 && el.firstChild;
         if (t && t.nodeType === 3 && from.test(t.data)) t.data = to;
       }
+    }
+    for (const el of document.querySelectorAll('#content .tab-horizontal-submenu li, #content .tab-horizontal-submenu li *')) {
+      const t = el.childNodes.length === 1 && el.firstChild, to = t && t.nodeType === 3 && MENU_WORDS[t.data.trim()];
+      if (to) t.data = to;
     }
     const gs = document.querySelector('.groups-list-search-input');
     if (gs && gs.placeholder === 'Search My Communities') gs.placeholder = 'Search My Groups';
