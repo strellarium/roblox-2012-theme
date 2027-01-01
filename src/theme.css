@@ -161,7 +161,7 @@ html.rbx12 {
   #content .text-label, #content .font-caption-header { color: #888 !important; font-size: 12px !important; }
   #content pre { background: none !important; border: 0 !important; }
   .text-robux, .text-robux-tile, .text-robux-lg, .text-robux-md { color: #080 !important; font-weight: bold !important; }
-  span[class*="icon-robux-"]:not([class*="tile"]) {
+  span[class*="icon-robux-"]:not([class*="tile"], .icon-robux-container) {
     background: img(img-robux.png) center no-repeat !important; width: 18px !important; height: 12px !important;
     display: inline-block !important; vertical-align: middle !important;
   }
@@ -1125,15 +1125,15 @@ html.rbx12 {
   .private-message-page [class*="bg-surface"], .private-message-page [class*="bg-shift"] { background-color: #fff !important; }
   .private-message-page .icon[class*="icon-"]:not([class*="verified"]) { background-color: #333 !important; }
   .private-message-page > h1 { font: bold 20px/26px Arial !important; margin: 0 0 6px !important; }
-  .private-message-page .foundation-web-tabs > div:first-child { overflow: visible !important; border-bottom: 1px solid #ccc !important; }
-  .private-message-page .foundation-web-tabs > div:first-child > .absolute { display: none !important; }
-  .private-message-page [role="tab"] { flex: none !important; width: auto !important; min-width: 0 !important; height: 31px !important; min-height: 0 !important; margin: 0 4px 0 0 !important; padding: 0 16px 0 12px !important; border: 0 !important; background: img(tab_white_31h_t1.png) left 0 no-repeat, img(tab_white_31h_t2.png) right 0 no-repeat !important; }
-  .private-message-page [role="tab"]:is([data-state="active"], [aria-selected="true"]) { background-position: left -62px, right -62px !important; }
-  .private-message-page [role="tab"] > .absolute { display: none !important; }
-  .private-message-page [role="tab"] :is(div, span) { height: auto !important; padding: 0 !important; font: bold 16px/31px Arial !important; color: #333 !important; }
-  .private-message-page [role="tab"]:is([data-state="active"], [aria-selected="true"]) :is(div, span) { font-weight: bold !important; color: #000 !important; }
-  .private-message-page [role="tabpanel"] { padding-top: 0 !important; }
-  .private-message-page [role="tabpanel"] > div:first-child { margin: 8px 0 !important; }
+  :is(.private-message-page, .configure-group) .foundation-web-tabs > div:first-child { overflow: visible !important; border-bottom: 1px solid #ccc !important; }
+  :is(.private-message-page, .configure-group) .foundation-web-tabs > div:first-child > .absolute { display: none !important; }
+  :is(.private-message-page, .configure-group) [role="tab"] { flex: none !important; width: auto !important; min-width: 0 !important; height: 31px !important; min-height: 0 !important; margin: 0 4px 0 0 !important; padding: 0 16px 0 12px !important; border: 0 !important; background: img(tab_white_31h_t1.png) left 0 no-repeat, img(tab_white_31h_t2.png) right 0 no-repeat !important; }
+  :is(.private-message-page, .configure-group) [role="tab"]:is([data-state="active"], [aria-selected="true"]) { background-position: left -62px, right -62px !important; }
+  :is(.private-message-page, .configure-group) [role="tab"] > .absolute { display: none !important; }
+  :is(.private-message-page, .configure-group) [role="tab"] :is(div, span) { height: auto !important; padding: 0 !important; font: bold 16px/31px Arial !important; color: #333 !important; }
+  :is(.private-message-page, .configure-group) [role="tab"]:is([data-state="active"], [aria-selected="true"]) :is(div, span) { font-weight: bold !important; color: #000 !important; }
+  :is(.private-message-page, .configure-group) [role="tabpanel"] { padding-top: 0 !important; }
+  :is(.private-message-page, .configure-group) [role="tabpanel"] > div:first-child { margin: 8px 0 !important; }
   .private-message-page .private-message-action-buttons { gap: 4px !important; }
   .private-message-page .private-message-action-buttons { align-items: center !important; }
   .private-message-page [role="checkbox"]:not([aria-checked="true"]):not([data-state="checked"]) { border: 2px solid #777 !important; background: #fff !important; }
@@ -1241,6 +1241,62 @@ html.rbx12 {
   #wrap #content .profile-insights-container.profile-insights-container { gap: 16px !important; }
   #wrap #content .profile-insights-container.profile-insights-container :is(span, button, a, div) { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; box-shadow: none !important; font-weight: normal !important; }
   #content .group-posts-user-display .user-display-meta, #content .group-posts-user-display .user-display-meta * { font-size: 12px !important; color: #888 !important; }
+  /* ---------- group: Configure page ---------- */
+  #configure-group-web-app, #configure-group-web-app > configure-group-page { display: block !important; width: 100% !important; }
+  .configure-group { width: auto !important; max-width: none !important; margin: 0 0 10px !important; color: #000 !important; }
+  /* the group's tab, its owner, then funds and the way back at the far right */
+  #content .configure-group > .container-header { align-items: center; margin: 5px 0 0 !important; }
+  .configure-group > .container-header > h1 { align-self: flex-end; max-width: 480px; overflow: hidden; text-overflow: ellipsis; }
+  .configure-group > .container-header > div { display: flex !important; align-items: center; gap: 4px; float: none !important; width: auto !important; margin: 0 !important; font: 12px/16px Arial !important; white-space: nowrap; }
+  .configure-group > .container-header > div:last-child { flex: 1 1 auto; }
+  .configure-group > .container-header > div:last-child > .btn-more { margin-left: 10px !important; }
+  .configure-group > .container-header > div:last-child:not(:nth-child(2)) { justify-content: flex-end; }
+  .configure-group > .container-header > div:nth-child(2):last-child > .btn-more { margin-left: auto !important; }
+  #wrap .configure-group > .container-header .btn-more { position: static !important; float: none !important; flex: none; }
+  #content .configure-group > .container-header > div :is(.text-label, .text-name, .text-robux, span) { font: 12px/16px Arial !important; padding: 0 !important; }
+  #content .configure-group > .container-header > div :is(.text-name, .text-robux) { font-weight: bold !important; }
+  .configure-group > .container-header .icon-robux-container { display: flex !important; align-items: center; gap: 4px; width: auto !important; height: auto !important; margin: 0 !important; }
+  /* menu on the left, the open page beside it */
+  .configure-group > .col-xs-12 { float: none !important; width: auto !important; padding: 0 !important; }
+  .configure-group > .col-xs-12 > .tab-content-group { display: flex !important; align-items: flex-start; gap: 10px; margin-top: 8px; }
+  .configure-group > .col-xs-12 > .tab-content-group::before, .configure-group > .col-xs-12 > .tab-content-group::after { display: none !important; }
+  .configure-group configure-group-menu { flex: none; }
+  .configure-group configure-group-menu .menu-vertical-container { display: block !important; float: none !important; margin: 0 !important; }
+  .configure-group configure-group-menu .menu-dropdown-container { display: none !important; }
+  .configure-group .configure-group-details { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; padding: 0 !important; float: none !important; }
+  #content .configure-group .menu-pill { min-width: 0 !important; width: auto !important; height: auto !important; margin: 0 0 0 auto !important; padding: 0 !important; border: 0 !important; background: none !important; font: bold 11px/16px Arial !important; color: #f00 !important; }
+  /* one box per section, not boxes in boxes */
+  #content .configure-group .section-content.remove-panel { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  #content .configure-group .configure-group-details .container-header { padding-top: 0 !important; }
+  #content .configure-group .section { margin: 0 !important; padding: 0 !important; }
+  #content .configure-group .configure-group-information .form-group { margin: 0 !important; padding: 6px 0 !important; border-bottom: 1px solid #ccc !important; font: bold 12px/16px Arial !important; }
+  #content .configure-group .configure-group-information > .text-label { display: block; padding: 6px 0 !important; }
+  #content .configure-group .configure-community-tier > h2 { font: bold 14px/18px Arial !important; margin: 0 0 6px !important; padding: 0 !important; }
+  #content .configure-group .configure-group-details :is(.text-body-large, .text-body-medium, .text-body-small, .text-label-large, .text-label-medium, .text-label-small, .text-caption-medium, .text-caption-small):not(button, button *, a, input, textarea, .icon) { font-size: 12px !important; line-height: 16px !important; color: #000 !important; }
+  .configure-group .foundation-web-text-area { width: 100% !important; }
+  .configure-group .foundation-web-toggle [role="switch"] { zoom: .7; }
+  /* members, bans and requests */
+  #content .configure-group .foundation-web-text-input > div { height: 24px !important; min-height: 0 !important; padding: 0 !important; gap: 5px !important; }
+  .configure-group .foundation-web-text-input input { flex: 1 1 0; min-width: 0; }
+  #wrap .configure-group .foundation-web-text-input .foundation-web-icon-button { border: 0 !important; padding: 0 2px !important; background: none !important; }
+  #wrap .configure-group .foundation-web-text-input .foundation-web-icon-button.invisible { display: none !important; }
+  .configure-group [role="combobox"] { box-sizing: border-box; height: 24px !important; min-height: 0 !important; padding: 0 5px !important; border: 1px solid #777 !important; border-radius: 0 !important; background: #fff !important; }
+  #content .configure-group [role="combobox"] span { font: 12px/16px Verdana, sans-serif !important; color: #000 !important; }
+  .configure-group .icon[class*="icon-regular"], .configure-group .icon[class*="icon-filled"] { background-color: #333 !important; }
+  &.rbx12-dark .configure-group .icon:is([class*="icon-regular"], [class*="icon-filled"]) { background-color: hsl(0 0% 80%) !important; }
+  .configure-group [role="combobox"] .icon { zoom: .7; }
+  #content .configure-group [role="tabpanel"] .padding-x-large.text-label-medium { margin: 0 !important; padding: 4px 6px !important; border: 1px solid #ccc; background: #eee; font: bold 12px/16px Arial !important; }
+  .configure-group .configure-group-members-container .foundation-web-divider { border-color: #ccc !important; }
+  .configure-group .configure-group-members-container .padding-large:has(> .items-start) { padding: 6px !important; }
+  .configure-group .configure-group-members-container .items-start { align-items: center !important; gap: 8px; }
+  #content .configure-group .member-info-display-member-column a { font: 11px/15px Arial !important; padding: 0 !important; }
+  #content .configure-group .member-info-display-member-column a.text-label-medium { font: bold 12px/16px Arial !important; }
+  .configure-group .member-info-display-member-column .padding-left-medium { padding-left: 8px !important; }
+  #content .configure-group .foundation-web-badge { height: auto !important; margin-left: 5px; padding: 0 !important; background: none !important; }
+  #content .configure-group .foundation-web-badge span { padding: 0 !important; font: 11px/16px Arial !important; color: #888 !important; }
+  .configure-group .foundation-web-chip { box-sizing: border-box; height: 23px !important; min-height: 0 !important; padding: 0 7px !important; border: 1px solid #777 !important; border-radius: 0 !important; background: #fff !important; font: 11px/15px Verdana, sans-serif !important; color: #333 !important; }
+  .configure-group .foundation-web-chip * { font: inherit !important; color: inherit !important; }
+  .configure-group .configure-group-members-container .foundation-web-icon-button .icon { zoom: .7; }
   /* ---------- login box: black bar, yellow button ---------- */
   #react-login-web-app .login-foundation-card { width: 320px !important; margin: 0 auto !important; box-sizing: border-box !important; padding: 0 20px 16px !important; }
   #content #react-login-web-app #login-foundation-heading { display: block !important; box-sizing: border-box; height: 33px !important; min-height: 0 !important; max-height: 33px !important; font: bold 20px/23px Arial !important; margin: -1px -21px 12px !important; padding: 5px 7px 0 !important; color: #fff !important; text-align: left; background: img(tab_black_33h_t1.png) left top no-repeat, img(tab_black_33h_t2.png) right top no-repeat !important; }
