@@ -140,7 +140,7 @@
         ['Home', '/home'], ['Inbox', '/my/messages'], ['Account', '/my/account'], ['Profile', `/users/${user.id}/profile`],
         ['Friends', '/users/friends'], ['Character', '/my/avatar'], ['Stuff', `/users/${user.id}/inventory`],
         ['Groups', '/communities'], ['Money', '/transactions'], ['Places', 'https://create.roblox.com/dashboard/creations'],
-      ].map(([t, u]) => a(t, u))));
+      ].map(([t, u]) => a(t, u, { class: location.pathname.toLowerCase().replace(/\/$/, '') === u.toLowerCase() ? 'sel' : null }))));
     }
     return el;
   }
@@ -300,14 +300,15 @@
         if (e.target.closest && e.target.closest('#content .right-panel')) for (const ms of [1500, 4000]) setTimeout(loadOutfit, ms);
       }, true);
     }
-    if (colors.parentNode !== left) left.append(colors);
+    if (colors.parentNode !== left) left.append(poseButton(), colors);
     if (right.lastElementChild !== outfit) right.append(outfit); // Roblox adds the wardrobe itself later
+    backToTab();
   }
 
   // ---------- character page: only the kinds of item that existed in 2012 ----------
   // T-shirts, hats, shirts, pants, heads, faces, gear, body parts, and the accessory types that hats were split into.
   // Layered 3D clothing, makeup, animations, backgrounds and so on are hidden. Anything being worn stays, so it can be removed.
-  const CLASSIC = new Set([2, 8, 11, 12, 17, 18, 19, 27, 28, 29, 30, 31, 41, 42, 43, 44, 45, 46, 47]);
+  const CLASSIC = new Set([2, 8, 11, 12, 17, 18, 19, 27, 28, 29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 79]); // 79: what Roblox turned the classic faces into
   const MODERN_TABS = /^(Makeup|Backgrounds?|Animations?|Emotes)$/;
   const MODERN_MENU = new Set(['Tops', 'Outerwear', 'Bottoms', 'Shoes', 'Classic', 'T-Shirts', 'Shirts', 'Sweaters', 'Jackets', 'Pants', 'Shorts', 'Dresses & Skirts', 'Left Shoes', 'Right Shoes']);
   const types = new Map(); // item id -> type number, 0 while unknown
@@ -372,6 +373,7 @@
     try {
       const d = await getJSON('https://avatar.roblox.com/v2/avatar/avatar').catch(() => getJSON(`https://avatar.roblox.com/v2/avatar/users/${user.id}/avatar`));
       const worn = (d.assets || []).filter((x) => !/Animation$/.test(x.assetType.name));
+      wearing = worn.map((x) => x.assetType.id);
       const key = JSON.stringify([d.bodyColor3s, worn.map((x) => x.id)]);
       if (key === outfitKey) return;
       outfitKey = key;
@@ -392,6 +394,268 @@
     } catch (e) { /* the editor works without these */ }
   }
 
+  // ---------- character page: default pose button, and more than one hair or three hats ----------
+  const AVATAR = 'https://avatar.roblox.com/';
+  let token = '';
+  async function save(method, path, body) { // the same addresses Roblox's own editor and app save to
+    const go = () => fetch(/^https:/.test(path) ? path : AVATAR + path, { method, credentials: 'include', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(body) });
+    const tag = document.querySelector('meta[name="csrf-token"]');
+    if (!token && tag) token = tag.dataset.token || '';
+    let r = await go();
+    const fresh = r.status === 403 && r.headers.get('x-csrf-token');
+    if (fresh) { token = fresh; r = await go(); }
+    if (!r.ok) throw new Error(r.status);
+    return r.json().catch(() => ({}));
+  }
+  let note, noteEnd = 0;
+  function tell(text) {
+    if (!note) note = h('div', { class: 'rbx12-note', role: 'status' });
+    note.textContent = text;
+    document.body.append(note);
+    clearTimeout(noteEnd);
+    noteEnd = setTimeout(() => note.remove(), 7000);
+  }
+
+  let poseRow;
+  function poseButton() {
+    if (poseRow) return poseRow;
+    const button = h('button', { type: 'button', class: 'rbx12-btn', onclick: async () => {
+      button.disabled = true;
+      tell('Resetting your pose...');
+      try {
+        // 1 is the head picture, 2 the whole body. No emote, and -1 turns the custom camera off.
+        for (const thumbnailType of [1, 2]) await save('POST', 'v1/avatar/thumbnail-customization', { thumbnailType, emoteAssetId: 0, camera: { distanceScale: -1, fieldOfViewDeg: 30, yRotDeg: 0 } });
+        tell('Done! Your pose and camera are back to default. The picture can take a minute to change.');
+        const redraw = document.querySelector('#content .redraw-avatar button');
+        if (redraw) redraw.click();
+      } catch (e) { tell('Roblox did not save that. Wait a minute and try again.'); }
+      setTimeout(() => { button.disabled = false; }, 5000);
+    } }, 'Reset to Default Pose');
+    return (poseRow = h('div', { class: 'rbx12-pose' }, button));
+  }
+
+  // Roblox's editor swaps your hair for the new one and stops at three hats. Roblox itself allows two hairs and ten
+  // accessories, so when a click would push one off, save the longer list and reload the editor.
+  const HAT = 8, HAIR = 41, ACCESSORY = new Set([HAT, HAIR, 42, 43, 44, 45, 46, 47]);
+  let wearing = [], saving = false, tab = null; // wearing: the type of each thing being worn
+  const count = (list, type) => list.filter((t) => t === type).length;
+  document.addEventListener('click', (e) => {
+    if (root.dataset.rbx12 !== 'avatar' || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest) return;
+    const link = e.target.closest('#content .right-panel .item-card-container a[href*="/catalog/"]'), card = link && link.closest('.item-card-container');
+    if (!card || card.matches('.locked-card') || card.querySelector('[class*="equipped"]')) return;
+    const id = (link.getAttribute('href').match(/\/catalog\/(\d+)/) || [])[1], type = types.get(id);
+    if (!ACCESSORY.has(type)) return;
+    const after = [...wearing, type];
+    if (!saving && count(after, HAIR) < 2 && count(after, HAT) < 4) { wearing = after; return; } // Roblox's own way keeps everything
+    e.preventDefault(); e.stopPropagation();
+    if (!saving) wearToo(+id, type);
+  }, true);
+  async function wearToo(id, type) {
+    saving = true;
+    tell('Putting it on...');
+    try {
+      const d = await getJSON(AVATAR + 'v4/avatar?' + [0, 1, 2, 3, 4, 5].map((n) => 'selectionTypes=' + n).join('&'));
+      const now = d.avatarModel.assets.filter((x) => x.id !== id && (type === HAT || type === HAIR || x.assetType.id !== type)), kinds = now.map((x) => x.assetType.id);
+      if (type === HAIR && count(kinds, HAIR) >= 2) return tell('Roblox allows two hairs at once. Take one off first.');
+      if (kinds.filter((t) => ACCESSORY.has(t)).length >= 10) return tell('Roblox allows ten hats and accessories at once. Take one off first.');
+      const assets = [{ id, ...(type === HAIR && { meta: { order: 13 } }) }, ...now.map((x) => ({ id: x.id, ...(x.meta && { meta: x.meta }) }))];
+      const r = await save('PATCH', 'v4/avatar', { updateTypes: ['UpdateAssets'], avatarDefinition: { updateAvatarModel: { assets } } });
+      const refused = r.invalidAssets || (r.validation && r.validation.invalidAssets) || [];
+      if (refused.some((x) => x.id === id)) return tell('Roblox would not let you wear that together with the rest.');
+      if (tab) sessionStorage.setItem('rbx12-tab', JSON.stringify(tab));
+      location.reload();
+    } catch (e) { tell('Roblox did not save that. Wait a minute and try again.'); } finally { saving = false; }
+  }
+  // ---------- character page: wardrobe buttons. Menus open on a click, not by brushing past them, and Faces gets its own button ----------
+  const MENU = '#content .tab-horizontal-submenu li', TABS = '#horizontal-tabs button';
+  let over = '', facesOn = false, facesTab; // over: the button whose menu was opened last
+  const press = (el, name = 'mousedown', init = {}) => el.dispatchEvent(new MouseEvent(name, { bubbles: true, cancelable: true, ...init }));
+  document.addEventListener('mouseover', (e) => { if (e.isTrusted && e.target.closest && e.target.closest(TABS)) e.stopPropagation(); }, true);
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest || root.dataset.rbx12 !== 'avatar') return;
+    const b = e.target.closest(TABS), row = e.target.closest(MENU);
+    if (b && b.id) {
+      // a second click closes the menu again
+      if (b.id === over && document.querySelector(MENU)) setTimeout(() => press(b, 'mouseout', { relatedTarget: document.body }), 0);
+      over = b.id;
+    } else if (row && over) {
+      const index = [...document.querySelectorAll(MENU)].indexOf(row);
+      tab = { id: over, row: index };
+      facesOn = /body/i.test(over) && index === 0;
+    }
+    queue();
+  }, true);
+  function openRow(button, index) {
+    const go = () => { const rows = document.querySelectorAll(MENU); if (rows[index]) press(rows[index]); };
+    if (button.id === over && document.querySelector(MENU)) go(); else { press(button); setTimeout(go, 150); }
+  }
+  function wardrobeTabs() {
+    const list = root.dataset.rbx12 === 'avatar' && document.getElementById('horizontal-tabs');
+    if (!list) return;
+    const buttons = [...list.querySelectorAll('button[id]')], body = buttons.find((b) => /body/i.test(b.id)), open = !!document.querySelector(MENU);
+    // Roblox keeps the faces it turned into heads under Body, in the first row of the menu.
+    if (!facesTab) facesTab = h('li', { class: 'rbx-tab rbx12-faces', 'data-rbx12-ico': 'faces' }, h('button', { type: 'button', class: 'rbx-tab-heading', onclick: () => openRow(buttonOf('body'), 0) }, h('span', { class: 'text-lead' }, 'Faces')));
+    if (body && facesTab.parentNode !== list) list.append(facesTab);
+    for (const b of buttons) {
+      const li = b.closest('li'), ico = (b.id.match(/recent|avatars|body|clothing|accessories/i) || [''])[0].toLowerCase();
+      if (ico && li.getAttribute('data-rbx12-ico') !== ico) li.setAttribute('data-rbx12-ico', ico);
+      const on = open && b.id === over;
+      if (li.hasAttribute('data-rbx12-open') !== on) li.toggleAttribute('data-rbx12-open', on);
+    }
+    const faces = facesOn && !open && !!body && body.closest('li').classList.contains('active');
+    if (list.hasAttribute('data-rbx12-faces') !== faces) list.toggleAttribute('data-rbx12-faces', faces);
+  }
+  const buttonOf = (name) => [...document.querySelectorAll(TABS)].find((b) => b.id.toLowerCase().includes(name));
+  function backToTab() { // after the reload in wearToo
+    const saved = sessionStorage.getItem('rbx12-tab');
+    if (!saved) return;
+    const want = JSON.parse(saved), button = [...document.querySelectorAll(TABS)].find((b) => b.id === want.id);
+    if (!button) return;
+    sessionStorage.removeItem('rbx12-tab');
+    openRow(button, want.row);
+  }
+
+  // ---------- profile: the boxes of the May 2012 page (User.aspx), filled from what ROBLOX still publishes ----------
+  const BADGES = {
+    administrator: ['Administrator', 'This badge identifies an account as belonging to a Roblox administrator. Only official Roblox administrators will possess this badge.'],
+    buildersclub: ['Builders Club', 'Members of the illustrious Builders Club display this badge proudly.'],
+    homestead: ['Homestead', 'The homestead badge is earned by having your personal place visited 100 times.'],
+    bricksmith: ['Bricksmith', 'The Bricksmith badge is earned by having a popular personal place. Once your place has been visited 1000 times, you will receive this award.'],
+    friendship: ['Friendship', 'This badge is given to players who have embraced the Roblox community and have made at least 20 friends.'],
+    veteran: ['Veteran', 'This decoration is awarded to all citizens who have played ROBLOX for at least a year.'],
+  };
+  const STUFF = [['Heads', 79], ['Faces', 18], ['Gear', 19], ['Hats', 8], ['T-Shirts', 2], ['Shirts', 11], ['Pants', 12], ['Decals', 13], ['Models', 10]];
+  const tabBox = (title, cls, ...kids) => h('div', { class: 'rbx12-pbox ' + cls }, h('div', { class: 'rbx12-tab' }, h('span', {}, title)), h('div', { class: 'rbx12-white' }, ...kids));
+  const slug = (s) => s.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') || 'unnamed';
+  async function pictures(kind, ids, size) { // id -> picture address
+    const out = {};
+    if (!ids.length) return out;
+    const key = { assets: 'assetIds', 'badges/icons': 'badgeIds', 'games/icons': 'universeIds' }[kind];
+    try { for (const p of (await getJSON(`https://thumbnails.roblox.com/v1/${kind}?${key}=${ids.join(',')}&size=${size}&format=Png`)).data) if (p.imageUrl) out[p.targetId] = p.imageUrl; } catch (e) { /* names still show */ }
+    return out;
+  }
+  const tile = (href, name, src, ...more) => h('div', { class: 'tile' }, h('a', { href, title: name }, h('img', { src: src || null, alt: '' })), h('div', { class: 'nm' }, a(name, href)), ...more);
+  let prof = null;
+  const profileId = () => (location.pathname.match(/^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/users\/(\d+)\/profile\/?$/i) || [])[1];
+  function placeProfile() {
+    const id = profileId(), grid = id && document.querySelector('.profile-platform-container > div'), content = grid && grid.querySelector('.profile-content');
+    if (!content) return;
+    if (!prof || prof.id !== id) {
+      for (const el of document.querySelectorAll('.rbx12-prof')) el.remove();
+      prof = { id, status: h('div', { class: 'rbx12-prof rbx12-status' }, h('span', { class: 'on' }, '[ Offline ]'), a(`http://www.roblox.com/users/${id}/profile`, `/users/${id}/profile`)), left: h('div', { class: 'rbx12-prof rbx12-pleft' }), places: h('div', { class: 'rbx12-prof' }), favorites: h('div', { class: 'rbx12-prof' }), stuff: h('div', { class: 'rbx12-prof rbx12-stuff' }) };
+      prof.status.firstChild.style.visibility = 'hidden'; // until Roblox says which
+      fillProfile(prof);
+    }
+    const mine = [[prof.status, grid], [prof.left, grid], [prof.stuff, grid]];
+    for (const [el, where] of mine) if (el.parentNode !== where) where.append(el);
+    if (content.firstElementChild !== prof.places) content.prepend(prof.places);
+    if (prof.left.lastElementChild !== prof.favorites) prof.left.append(prof.favorites); // the left column is the short one today
+    // ROBLOX's own row goes away only when the old box shows the same thing
+    for (const own of content.querySelectorAll('.profile-experiences')) { setHide(own, prof.places.childElementCount > 0 && !prof.places.hidden); prof.sawPlaces = true; }
+    const places = !prof.sawPlaces; // no games row on the profile: nothing of ours either
+    if (prof.places.hidden !== places) prof.places.hidden = places;
+    const favorites = [...content.querySelectorAll('h2')].some((t) => /^Favorites?\b/i.test(t.textContent.trim()));
+    if (prof.favorites.hidden !== favorites) prof.favorites.hidden = favorites;
+  }
+  async function fillProfile(p) {
+    const id = p.id, get = (url) => getJSON(url).catch(() => null);
+    const [person, friends, games, head] = await Promise.all([get(`https://users.roblox.com/v1/users/${id}`), get(`https://friends.roblox.com/v1/users/${id}/friends/count`), get(`https://games.roblox.com/v2/users/${id}/games?accessFilter=2&limit=50&sortOrder=Asc`),
+      save('POST', 'https://apis.roblox.com/profile-platform-api/v1/profiles/get', { profileId: id, profileType: 'User', components: [{ component: 'UserProfileHeader' }] }).then((d) => d.components.UserProfileHeader).catch(() => null)]);
+    if (prof !== p) return;
+    // The badges follow the 2012 rules. The combat and inviter ones can't be worked out from anything ROBLOX still publishes.
+    const list = (games && games.data) || [], visits = Math.max(0, ...list.map((g) => g.placeVisits || 0)), won = [];
+    if (head && head.isRobloxAdmin) won.push('administrator');
+    if (head && head.isPremium) won.push('buildersclub');
+    if (visits >= 100) won.push('homestead');
+    if (visits >= 1000) won.push('bricksmith');
+    if (friends && friends.count >= 20) won.push('friendship');
+    if (person && Date.now() - new Date(person.created) > 365 * 864e5) won.push('veteran');
+    if (won.length) p.left.append(tabBox('ROBLOX Badges', 'badges', h('div', { class: 'grid' }, ...won.map((k) => h('a', { class: 'badge b-' + k, href: '/info/roblox-badges', title: BADGES[k][1] }, h('i'), BADGES[k][0])))));
+    if (head && head.isPremium) p.status.append(h('i', { class: 'bc', title: 'Builders Club' }));
+    placeGames(p, list);
+    save('POST', 'https://presence.roblox.com/v1/presence/users', { userIds: [+id] }).then((d) => {
+      const at = d.userPresences[0], on = at.userPresenceType > 0, el = p.status.firstChild;
+      el.textContent = on ? `[ Online: ${at.userPresenceType === 2 ? at.lastLocation || 'Playing' : at.userPresenceType === 3 ? 'ROBLOX Studio' : 'Website'} ]` : '[ Offline ]';
+      el.className = on ? 'on yes' : 'on';
+      el.style.visibility = '';
+    }).catch(() => { p.status.firstChild.remove(); });
+    playerBadges(p); favorites(p); stuff(p);
+  }
+  // Active Places: one gray bar per place, the open one with its Play button, visits, picture and description.
+  function placeGames(p, list) {
+    if (!list.length) return;
+    const bars = list.slice().sort((x, y) => (y.placeVisits || 0) - (x.placeVisits || 0)).slice(0, 8).map((g) => {
+      const href = `/games/${g.rootPlace.id}/${slug(g.name)}`, pic = h('a', { class: 'pic', href, title: g.name }), body = h('div', { class: 'place' }, h('a', { class: 'play', href, title: 'Play' }), h('div', { class: 'visits' }, `Visited ${(g.placeVisits || 0).toLocaleString('en-US')} times`), pic, g.description ? h('div', { class: 'about' }, g.description) : null);
+      const open = () => {
+        for (const b of p.places.querySelectorAll('.bar')) { const on = b === bar; b.setAttribute('aria-expanded', String(on)); b.nextSibling.hidden = !on; }
+        if (pic.dataset.asked) return;
+        pic.dataset.asked = '1';
+        getJSON(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${g.id}&countPerUniverse=1&defaults=true&size=480x270&format=Png`).then((d) => { const t = d.data[0].thumbnails[0]; if (t && t.imageUrl) pic.append(h('img', { src: t.imageUrl, alt: '' })); }).catch(() => {});
+      };
+      const bar = h('button', { type: 'button', class: 'bar', 'aria-expanded': 'false', onclick: open }, g.name);
+      body.hidden = true;
+      return { bar, body, open };
+    });
+    p.places.append(h('div', { class: 'rbx12-hd' }, 'Active Places'), h('div', { class: 'rbx12-box rbx12-places' }, ...bars.flatMap((b) => [b.bar, b.body])));
+    bars[0].open();
+  }
+  async function playerBadges(p) {
+    const d = await getJSON(`https://badges.roblox.com/v1/users/${p.id}/badges?limit=10&sortOrder=Desc`).catch(() => null), list = ((d && d.data) || []).slice(0, 8);
+    if (!list.length || prof !== p) return;
+    const pics = await pictures('badges/icons', list.map((b) => b.id), '150x150');
+    p.left.append(tabBox('Player Badges', 'badges', h('div', { class: 'grid' }, ...list.map((b) => h('a', { class: 'badge', href: `/badges/${b.id}/${slug(b.name)}`, title: b.name }, h('img', { src: pics[b.id] || null, alt: '' }), b.displayName || b.name)))));
+  }
+  async function favorites(p) {
+    const d = await getJSON(`https://games.roblox.com/v2/users/${p.id}/favorite/games?limit=10&sortOrder=Desc`).catch(() => null), list = ((d && d.data) || []).filter((g) => g.rootPlace).slice(0, 6);
+    if (!list.length || prof !== p) return;
+    const pics = await pictures('games/icons', list.map((g) => g.id), '150x150');
+    p.favorites.append(tabBox('Favorites', 'favs', h('div', { class: 'grid' }, ...list.map((g) => tile(`/games/${g.rootPlace.id}/${slug(g.name)}`, g.name, pics[g.id], g.creator && g.creator.name ? h('div', { class: 'by' }, 'Creator: ', a(g.creator.name, g.creator.type === 'Group' ? `/communities/${g.creator.id}/${slug(g.creator.name)}` : `/users/${g.creator.id}/profile`)) : null)))));
+  }
+  async function stuff(p) {
+    const can = await getJSON(`https://inventory.roblox.com/v1/users/${p.id}/can-view-inventory`).catch(() => null);
+    if (!can || !can.canView || prof !== p) return;
+    const view = h('div', { class: 'view' }), pager = h('div', { class: 'pager' });
+    let asked = 0;
+    const show = async (link, type, cursor = '', back = []) => {
+      const mine = ++asked;
+      for (const l of menu.children) l.classList.toggle('sel', l === link);
+      const d = await getJSON(`https://inventory.roblox.com/v2/users/${p.id}/inventory/${type}?limit=10&sortOrder=Desc${cursor && '&cursor=' + encodeURIComponent(cursor)}`).catch(() => null), list = (d && d.data) || [];
+      if (mine !== asked) return;
+      const ids = list.map((x) => x.assetId), pics = await pictures('assets', ids, '110x110');
+      if (mine !== asked) return;
+      view.replaceChildren(...(list.length ? list.map((x) => tile(`/${type === 10 || type === 13 ? 'library' : 'catalog'}/${x.assetId}/${slug(x.assetName)}`, x.assetName, pics[x.assetId])) : [h('p', {}, d ? 'Nothing here.' : 'ROBLOX did not answer. Try again in a minute.')]));
+      const step = (text, go) => h('button', { type: 'button', onclick: go }, text);
+      pager.replaceChildren(...[back.length ? step('<< Previous', () => show(link, type, back[back.length - 1], back.slice(0, -1))) : null, d && d.nextPageCursor ? step('Next >>', () => show(link, type, d.nextPageCursor, [...back, cursor])) : null].filter(Boolean));
+    };
+    const menu = h('div', { class: 'menu' }, ...STUFF.map(([name, type]) => { const b = h('button', { type: 'button', onclick: () => show(b, type) }, name); return b; }));
+    p.stuff.append(h('div', { class: 'rbx12-hd' }, 'Stuff'), h('div', { class: 'rbx12-box' }, menu, h('div', {}, view, pager)));
+    show(menu.children[3], 8);
+  }
+
+  // ---------- My ROBLOX: three columns like March 2012. Roblox's own friends and recent games move into the side columns, so they keep working ----------
+  function placeHome() {
+    const on = root.dataset.rbx12 === 'home' && !!user, side = on && document.querySelector('.rbx12-home'), content = on && document.getElementById('content');
+    let recent = null, friends = null;
+    if (side && content) {
+      friends = document.querySelector('#content .react-friends-carousel-container') || document.querySelector('#content .friends-carousel-container');
+      for (const head of content.querySelectorAll('.home-sort-header-container')) {
+        if (!/^(Continue( Playing)?|Recently Played Games)\b/.test(head.textContent.trim())) continue;
+        let box = head.parentElement;
+        while (box !== content && !box.querySelector('.game-card-container, .featured-game-container')) box = box.parentElement;
+        if (box !== content && box.querySelectorAll('.home-sort-header-container').length === 1) recent = box;
+      }
+    }
+    for (const [name, el] of [['data-rbx12-recent', recent], ['data-rbx12-best', friends]]) {
+      for (const old of document.querySelectorAll(`[${name}]`)) if (old !== el) old.removeAttribute(name);
+      if (el && !el.hasAttribute(name)) el.setAttribute(name, '');
+    }
+    if (root.hasAttribute('data-rbx12-cols') !== !!recent) root.toggleAttribute('data-rbx12-cols', !!recent);
+    if (!side) return;
+    const put = (k, v) => { if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); };
+    const top = side.offsetTop + side.offsetHeight + 8;
+    put('--rbx12-left', top + 'px');
+    put('--rbx12-min', Math.max(550, friends ? top + friends.offsetHeight : 0, recent ? recent.offsetHeight + 10 : 0) + 'px');
+  }
   // ---------- 2012 wording, on site labels only (never on user content) ----------
   const WORDS = {
     'Avatar Editor': 'Character Customizer', Charts: 'Games', Marketplace: 'Catalog', Communities: 'Groups', Community: 'Group', 'My Communities': 'My Groups', 'Create Community': 'Create Group', Connections: 'Friends', 'Add Connection': 'Send Friend Request',
@@ -762,9 +1026,12 @@
     placeSide();
     placeOutfit();
     classicOnly();
+    wardrobeTabs();
+    placeProfile();
     placeBC();
     reword();
     hidePromos();
+    placeHome();
     markFriendsTab();
     classicFilter();
   }
@@ -1113,44 +1380,54 @@
   if (window.top !== window) return;
   const cdn = (hash) => { let i = 31; for (const c of hash) i ^= c.charCodeAt(0); return `https://t${i % 8}.rbxcdn.com/${hash}`; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const VERSION = 1;
   let db = null;
-  const store = () => db || (db = new Promise((done) => { // finished pictures are kept, so each avatar is drawn once
-    const r = indexedDB.open('rbx12-avatars', VERSION);
-    r.onupgradeneeded = () => { for (const n of [...r.result.objectStoreNames]) r.result.deleteObjectStore(n); r.result.createObjectStore('p'); };
-    r.onsuccess = () => done(r.result); r.onerror = () => done(null);
+  const store = () => db || (db = new Promise((done) => { // finished pictures are kept, so each look is drawn once
+    indexedDB.deleteDatabase('rbx12-avatars'); // the first version could not tell one look from the next
+    const r = indexedDB.open('rbx12-looks', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('p');
+    r.onsuccess = () => done(r.result); r.onerror = r.onblocked = () => done(null);
   }));
   const keep = async (key, value) => { const d = await store(); if (d) try { d.transaction('p', 'readwrite').objectStore('p').put(value, key); } catch (e) { /* full */ } };
   const recall = async (key) => { const d = await store(); return d ? new Promise((done) => { const r = d.transaction('p').objectStore('p').get(key); r.onsuccess = () => done(r.result); r.onerror = () => done(null); }) : null; };
 
-  async function make(id) {
-    const old = await recall(id);
-    if (old && Date.now() - old.when < 36e5) return old.url;
+  // Roblox names a picture after what the person is wearing, the same in every size: two looks never share a name.
+  const nameOf = (src) => (src.match(/-([0-9A-F]{16,})-/i) || [])[1] || '';
+
+  async function make(key, name) {
+    const old = await recall(key);
+    if (old && (name ? old.name === name : Date.now() - old.when < 36e5)) return old;
+    const changed = old && name && old.name && old.name !== name && old.next !== name;
     let file = '';
     for (let n = 0; n < 7 && !file; n++) {
-      const r = await fetch('https://thumbnails.roblox.com/v1/users/avatar-3d?userId=' + id, { credentials: 'include' });
+      const r = await fetch('https://thumbnails.roblox.com/v1/users/avatar-3d?userId=' + key, { credentials: 'include' });
       if (r.status === 429) { await wait(15000); continue; }
       const j = await r.json();
-      if (j.errors || j.state === 'Error' || j.state === 'Blocked') return '';
-      if (j.state === 'Completed' && j.imageUrl) file = j.imageUrl; else await wait(1500 + n * 1000);
+      if (j.errors || j.state === 'Error' || j.state === 'Blocked') return null;
+      if (j.state !== 'Completed' || !j.imageUrl) await wait(1500 + n * 1000);
+      else if (changed && j.imageUrl === old.file) { // new clothes, but still the old model: give Roblox a moment
+        if (n > 2) { keep(key, { ...old, next: name }); return null; }
+        await wait(2500);
+      } else file = j.imageUrl;
     }
-    if (!file) return '';
-    if (old && old.file === file) { keep(id, { ...old, when: Date.now() }); return old.url; }
+    if (!file) return null;
+    if (old && old.file === file) { const same = { file, url: old.url, name: name || old.name, when: Date.now() }; keep(key, same); return same; }
     const j = await fetch(file).then((r) => r.json());
     const [obj, mtl] = await Promise.all([j.obj, j.mtl].map((x) => fetch(cdn(x)).then((r) => r.text())));
-    const pictures = {};
-    await Promise.all((j.textures || []).map(async (x) => { const b = await fetch(cdn(x)).then((r) => r.blob()); pictures[x] = await createImageBitmap(b, { premultiplyAlpha: 'none' }); }));
-    const { url } = picture(obj, mtl, pictures);
-    if (url) keep(id, { file, url, when: Date.now() });
-    return url || '';
+    const textures = {};
+    await Promise.all((j.textures || []).map(async (x) => { const b = await fetch(cdn(x)).then((r) => r.blob()); textures[x] = await createImageBitmap(b, { premultiplyAlpha: 'none' }); }));
+    const { url } = picture(obj, mtl, textures);
+    if (!url) return null;
+    const made = { file, url, name, when: Date.now() };
+    keep(key, made);
+    return made;
   }
 
-  const pictures = new Map(), line = [];
+  const pictures = new Map(), asked = new Set(), line = []; // pictures: null while one is being drawn
   let busy = 0;
   function next() {
     while (busy < 2 && line.length) {
-      const id = line.shift(); busy++;
-      make(id).catch(() => '').then((url) => { pictures.set(id, url); busy--; next(); look(); });
+      const [key, name] = line.shift(); busy++;
+      make(key, name).catch(() => null).then((p) => { pictures.set(key, { url: p ? p.url : '', name }); busy--; next(); look(); });
     }
   }
   // Whole-body pictures everywhere, and the friend lists, which showed the whole person in 2012.
@@ -1159,27 +1436,33 @@
   function owner(img) {
     const a = img.closest('a[href*="/users/"]') || (img.closest('.avatar-card, li, .friends-carousel-tile, [class*="friend"]') || document.createElement('i')).querySelector('a[href*="/users/"]');
     const m = (a && a.getAttribute('href').match(/\/users\/(\d+)/)) || location.pathname.match(/\/users\/(\d+)\/profile/);
-    if (m) return m[1];
-    if (!/\/my\/avatar/.test(location.pathname)) return '';
-    const mine = document.querySelector('#rbx12-nav a[href*="/users/"][href*="/profile"], #rbx12-header a[href*="/users/"][href*="/profile"], [id^="rbx12"] a[href*="/profile"]'); // this page carries no user tag
-    return mine ? (mine.getAttribute('href').match(/\/users\/(\d+)/) || [])[1] || '' : '';
+    return m ? m[1] : '';
   }
+  // The avatar editor keeps Roblox's own live pictures, so every change and every saved outfit shows as it is.
+  const editor = () => /^(\/[a-z]{2}(-[a-z]{2})?)?\/(my\/)?avatar\/?$/i.test(location.pathname);
   function look() {
-    if (!root.classList.contains('rbx12') || !root.classList.contains('rbx12-in')) return;
+    if (!root.classList.contains('rbx12') || !root.classList.contains('rbx12-in') || editor()) return;
     for (const img of document.querySelectorAll(`${WHOLE}, ${FRIENDS}`)) {
       const src = img.getAttribute('src') || '';
       if (!/rbxcdn\.com/.test(src) || img.closest('.react-chat-root')) continue;
-      const id = owner(img);
-      if (!id) continue;
-      const url = pictures.get(id);
-      if (url === undefined) { if (pictures.size + line.length < 60 && !line.includes(id)) { line.push(id); pictures.set(id, null); } } else if (url && img.dataset.rbx12Pose !== id + src) {
-        img.style.setProperty('content', `url("${url}")`); img.style.setProperty('object-fit', 'contain', 'important'); img.dataset.rbx12Pose = id + src;
+      const key = owner(img), name = nameOf(src);
+      let have = key ? pictures.get(key) : undefined;
+      const fits = have && have.name === name;
+      if (key && have !== null && !fits && !asked.has(key + name) && (pictures.size < 60 || have)) {
+        asked.add(key + name); line.push([key, name]); pictures.set(key, null); have = null;
+      }
+      const url = have && fits ? have.url : ''; // anything that doesn't match keeps Roblox's own picture
+      if (url && img.dataset.rbx12Pose !== key + name) {
+        img.style.setProperty('content', `url("${url}")`); img.style.setProperty('object-fit', 'contain', 'important'); img.dataset.rbx12Pose = key + name;
+      } else if (!url && img.dataset.rbx12Pose) {
+        img.style.removeProperty('content'); img.style.removeProperty('object-fit'); delete img.dataset.rbx12Pose;
       }
     }
     next();
   }
   let soon = 0;
-  new MutationObserver(() => { if (!soon) soon = setTimeout(() => { soon = 0; look(); }, 250); }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
+  const later = () => { if (!soon) soon = setTimeout(() => { soon = 0; look(); }, 250); };
+  new MutationObserver(later).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
   look();
 })();
 
