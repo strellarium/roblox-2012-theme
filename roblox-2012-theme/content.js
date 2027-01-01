@@ -1446,11 +1446,38 @@
   }
   // The avatar editor keeps Roblox's own live pictures, so every change and every saved outfit shows as it is.
   const editor = () => /^(\/[a-z]{2}(-[a-z]{2})?)?\/(my\/)?avatar\/?$/i.test(location.pathname);
+  // The big picture on a profile: everyone stands the old way, whether Roblox is showing its picture or its 3D view there.
+  // Its own view stays underneath, and the button switches to it.
+  let stand = null;
+  function profile() {
+    const id = (location.pathname.match(/\/users\/(\d+)\/profile/) || [])[1];
+    const box = id && document.querySelector('.profile-platform-container .currently-wearing-avatar-with-background');
+    if (!box) return;
+    if (!stand || stand.id !== id) {
+      if (stand) { stand.img.remove(); stand.button.remove(); }
+      const s = stand = { id, name: null, real: false, img: document.createElement('img'), button: document.createElement('button') };
+      s.img.className = 'rbx12-stand'; s.img.alt = '';
+      s.button.type = 'button'; s.button.className = 'rbx12-switch';
+      s.button.addEventListener('click', () => { s.real = !s.real; profile(); });
+      fetch(`https://thumbnails.roblox.com/v1/users/avatar?userIds=${id}&size=352x352&format=Png`, { credentials: 'include' }).then((r) => r.json())
+        .then((d) => nameOf(d.data[0].imageUrl || ''), () => '').then((n) => { s.name = n; look(); });
+    }
+    if (stand.name === null) return;
+    const { name, img, button } = stand, have = pictures.get(id), fits = have && have.name === name;
+    if (have !== null && !fits && !asked.has(id + name)) { asked.add(id + name); line.push([id, name]); pictures.set(id, null); }
+    const url = fits ? have.url : '';
+    if (url && img.src !== url) img.src = url;
+    const on = !!url && !stand.real;
+    if (url) { if (img.parentNode !== box) box.append(img); if (button.parentNode !== box) box.append(button); }
+    if (box.classList.contains('rbx12-stood') !== on) box.classList.toggle('rbx12-stood', on);
+    const text = stand.real ? 'Show Classic Pose' : 'Show Real Avatar';
+    if (button.textContent !== text) button.textContent = text;
+  }
   function look() {
     if (!root.classList.contains('rbx12') || !root.classList.contains('rbx12-in') || editor()) return;
     for (const img of document.querySelectorAll(`${WHOLE}, ${FRIENDS}`)) {
       const src = img.getAttribute('src') || '';
-      if (!/rbxcdn\.com/.test(src) || img.closest('.react-chat-root')) continue;
+      if (!/rbxcdn\.com/.test(src) || img.closest('.react-chat-root, .currently-wearing-avatar-with-background')) continue;
       const key = owner(img), name = nameOf(src);
       let have = key ? pictures.get(key) : undefined;
       const fits = have && have.name === name;
@@ -1464,6 +1491,7 @@
         img.style.removeProperty('content'); img.style.removeProperty('object-fit'); delete img.dataset.rbx12Pose;
       }
     }
+    profile();
     next();
   }
   let soon = 0;

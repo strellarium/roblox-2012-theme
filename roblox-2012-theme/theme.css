@@ -1266,6 +1266,20 @@ html.rbx12:not(.rbx12-live) {
   .profile-platform-container .user-profile-header-info, .profile-platform-container .user-profile-header > .flex-nowrap { justify-content: center !important; text-align: center; }
   .profile-platform-container .user-profile-header-info > :first-child { justify-content: center; width: 100%; }
   .profile-platform-container .user-profile-header-info > :first-child > * { align-items: center; }
+  /* in a game: Roblox pushes the buttons down to make room for the game, onto the friend counts */
+  .profile-platform-container .user-profile-header-info .buttons-show-on-desktop { position: static !important; top: auto !important; gap: 8px !important; }
+  .profile-platform-container .buttons-show-on-desktop > .flex { align-items: center; }
+  .profile-platform-container .currently-playing-card { box-sizing: border-box; width: 100%; padding: 6px 8px !important; border: 1px solid var(--line-ccc) !important; background: var(--bg-f2f2f2) !important; text-align: left; }
+  .profile-platform-container .currently-playing-card span { max-width: none !important; text-align: left; }
+  #content .profile-platform-container .currently-playing-card .text-title-medium { color: var(--text-095fb5) !important; font: bold 13px/17px Verdana, sans-serif !important; }
+  #content .profile-platform-container .currently-playing-card .text-body-medium { color: var(--text-000) !important; font: 11px/15px Verdana, sans-serif !important; }
+  .profile-platform-container .currently-playing-card:hover .text-title-medium { text-decoration: underline; }
+  /* the old standing pose, and the button that shows the person's own picture */
+  .rbx12-stand, .rbx12-switch { display: none; }
+  .rbx12-stood .profile-avatar-left { visibility: hidden !important; }
+  .rbx12-stood .rbx12-stand { display: block; position: absolute; left: 50%; top: 0; width: 300px; height: 300px; margin-left: -150px; object-fit: contain; }
+  .currently-wearing-avatar-with-background .rbx12-switch { display: block; position: absolute; right: 8px; bottom: 4px; z-index: 30; box-sizing: border-box; height: 22px; margin: 0; padding: 0 8px; border: 1px solid var(--line-aaa); border-radius: 0; background: var(--bg-fff) linear-gradient(var(--bg-ffffff), var(--bg-dddddd)); color: var(--text-333); font: bold 11px/20px Arial, sans-serif; cursor: pointer; }
+  .currently-wearing-avatar-with-background .rbx12-switch:hover { border-color: #0852b8; background: var(--bg-fff) linear-gradient(var(--bg-ffffff), var(--bg-cfe2f8)); }
   .profile-platform-container > div > .rbx12-pleft { grid-column: 1; grid-row: 5; width: 440px; min-width: 0; }
   .profile-platform-container .profile-content { grid-row: 1 / span 5 !important; }
   .profile-platform-container > div > .rbx12-stuff { grid-column: 1 / -1; grid-row: 6; width: 900px; }
