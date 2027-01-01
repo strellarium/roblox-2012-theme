@@ -73,9 +73,8 @@ html.rbx12 {
 
   /* gear, top right: opens the theme's two switches */
   #rbx12-opts { float: right; position: relative; margin: 9px 0 0 12px; }
-  #rbx12-opts button { display: block; width: 20px; height: 20px; margin: 0; padding: 0; border: 0; cursor: pointer;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='%23fff'%3E%3Cg%3E%3Crect x='8.2' y='1' width='3.6' height='18' rx='.8'/%3E%3Crect x='1' y='8.2' width='18' height='3.6' rx='.8'/%3E%3C/g%3E%3Cg transform='rotate(45 10 10)'%3E%3Crect x='8.2' y='1' width='3.6' height='18' rx='.8'/%3E%3Crect x='1' y='8.2' width='18' height='3.6' rx='.8'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='6.6'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='2.9' fill='%23114081'/%3E%3C/svg%3E") center / 18px no-repeat; opacity: .85; }
-  #rbx12-opts button:hover, #rbx12-opts[data-open] button { opacity: 1; }
+  #rbx12-opts button { display: block; width: 21px; height: 21px; margin: 0; padding: 0; border: 0; cursor: pointer; background: img(btn-gear_sprite.png) 0 0 no-repeat; }
+  #rbx12-opts button:hover, #rbx12-opts[data-open] button { background-position: 0 -21px; }
   #rbx12-opts .menu { display: none; position: absolute; right: 0; top: 26px; z-index: 5; width: 150px; padding: 6px 8px 8px; border: 1px solid #777; background: #fff; color: #000; }
   #rbx12-opts[data-open] .menu { display: block; }
   #rbx12-opts .menu b { display: block; margin: 0 0 4px; padding: 0 0 4px; border-bottom: 1px solid #ccc; font: bold 12px/16px Arial, Helvetica, sans-serif; }
@@ -121,8 +120,9 @@ html.rbx12 {
   }
   #rbx12-nav li a:hover { background: img(topNav_blue.png) 0 30px repeat-x; }
 
-  #rbx12-sub { background: #343635; height: 27px; line-height: 27px; text-align: center; }
-  #rbx12-sub a { color: #fff; font-size: 14px; font-weight: bold; padding: 0 9px; }
+  #rbx12-sub { background: #343635; width: 900px; margin: 0 auto; height: 27px; line-height: 27px; text-align: center; }
+  #rbx12-sub a { color: #fff; font-size: 14px; font-weight: normal; padding: 0 11px; }
+  #rbx12-sub a.sel { font-weight: bold; }
   #rbx12-sub a:hover { text-decoration: underline; }
 
   /* ---------- page frame: 900px #Body ---------- */
@@ -300,16 +300,16 @@ html.rbx12 {
   }
 
   /* ---------- game tiles = GameItem ---------- */
-  .game-card, .game-tile { width: 160px !important; height: auto !important; margin: 0 0 8px !important; padding: 6px 0 6px !important; }
-  .game-card-container { width: 160px !important; height: auto !important; margin: 0 !important; background: none !important; }
-  .game-card-link { display: block !important; width: 160px !important; text-decoration: none !important; }
+  .game-card, .game-tile { width: var(--tile, 160px) !important; height: auto !important; margin: 0 0 8px !important; padding: 6px 0 6px !important; }
+  .game-card-container { width: var(--tile, 160px) !important; height: auto !important; margin: 0 !important; background: none !important; }
+  .game-card-link { display: block !important; width: var(--tile, 160px) !important; text-decoration: none !important; }
   .game-card-link:hover .game-card-name { text-decoration: underline; }
-  #wrap .game-card-thumb-container { width: 160px !important; height: 100px !important; min-height: 0 !important; max-height: 100px !important; aspect-ratio: auto !important; background: #fff !important; border: 0 !important; padding: 0 !important; overflow: hidden !important; }
-  #wrap .game-card-thumb-container .thumbnail-2d-container { width: 160px !important; height: 100px !important; min-height: 0 !important; aspect-ratio: auto !important; padding: 0 !important; position: static !important; }
-  .game-card-thumb-container img { width: 160px !important; height: 100px !important; object-fit: cover !important; }
+  #wrap .game-card-thumb-container { width: var(--tile, 160px) !important; height: var(--tile-h, 100px) !important; min-height: 0 !important; max-height: var(--tile-h, 100px) !important; aspect-ratio: auto !important; background: #fff !important; border: 0 !important; padding: 0 !important; overflow: hidden !important; }
+  #wrap .game-card-thumb-container .thumbnail-2d-container { width: var(--tile, 160px) !important; height: var(--tile-h, 100px) !important; min-height: 0 !important; aspect-ratio: auto !important; padding: 0 !important; position: static !important; }
+  .game-card-thumb-container img { width: var(--tile, 160px) !important; height: var(--tile-h, 100px) !important; object-fit: cover !important; }
   .game-card-name {
     font: bold 12px Arial !important; color: #095fb5 !important; height: 15px !important; line-height: 15px !important; margin: 3px 0 0 !important; padding: 0 !important;
-    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis; display: block !important; width: 160px !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis; display: block !important; width: var(--tile, 160px) !important;
   }
   .game-card-info { bottom: auto !important; position: static !important; margin: 0 !important; height: 15px !important; line-height: 15px !important; padding: 0 !important; display: block !important; }
   .game-card-info .icon-votes-gray, .game-card-info .vote-percentage-label, .game-card-info .icon-playing-counts-gray { display: none !important; }
@@ -628,7 +628,7 @@ html.rbx12 {
   .profile-platform-container .profile-content { grid-column: 2; grid-row: 1 / span 4; width: 440px !important; padding: 0 !important; margin: 0 !important; min-width: 0; }
   .profile-platform-container .profile-content > div { margin: 0 0 10px !important; padding: 0 !important; }
   .profile-carousel h2, .profile-content h2 {
-    display: inline-block !important; font: bold 14px Arial !important; padding: 5px 14px 4px 10px !important; height: 26px !important; box-sizing: border-box; margin: 0 !important;
+    display: inline-block !important; font: 14px Arial !important; color: #000 !important; padding: 5px 14px 4px 10px !important; height: 26px !important; box-sizing: border-box; margin: 0 !important;
     background: img(tab_white_26h_t1.png) left top no-repeat, img(tab_white_26h_t2.png) right top no-repeat !important;
   }
   .profile-carousel [class*="CarouselContainer"] { gap: 0 !important; align-items: flex-start !important; }
@@ -904,7 +904,7 @@ html.rbx12 {
     .avatar-editor-header { display: block !important; margin: 5px 0 14px !important; padding: 0 !important; min-height: 0 !important; height: 24px !important; }
     #content .avatar-editor-header h1 { font: bold 20px/24px Arial !important; margin: 0 !important; }
     /* "Explore the marketplace: Get More" becomes the Shop link under the categories */
-    .avatar-editor-header > div { position: absolute; top: 90px; right: 0; width: 525px; display: block !important; text-align: center; z-index: 2; }
+    .avatar-editor-header > div { position: absolute; top: 44px; right: 0; width: 100px; display: block !important; text-align: right; z-index: 2; }
     .avatar-editor-header > div > :not(a) { display: none !important; }
     #content .avatar-editor-header > div > a { display: inline !important; background: none !important; border: 0 !important; padding: 0 !important; min-width: 0 !important; font-size: 0 !important; }
     #content .avatar-editor-header > div > a * { display: none !important; }
@@ -933,21 +933,35 @@ html.rbx12 {
     #content .right-wrapper-placeholder, #content .right-wrapper { position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
     #content .tab-wrapper, #content .tab-wrapper .rbx-tabs-horizontal { width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important; background: #fff !important; }
     #content .tab-wrapper .scroller-new { display: none !important; }
-    #content #horizontal-tabs { display: block !important; width: auto !important; height: 44px !important; box-sizing: border-box !important; padding: 0 !important; margin: 0 !important; border: 0 !important; text-align: center; white-space: normal !important; font: 12px/16px Arial !important; left: 0 !important; transform: none !important; }
-    #content #horizontal-tabs > li, #content #horizontal-tabs > li:hover, #content #horizontal-tabs > li.active { display: inline !important; float: none !important; width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
-    #content #horizontal-tabs > li::after { content: "|"; display: inline; position: static; color: #000; }
-    #content #horizontal-tabs > li:not(:has(~ li:not([data-rbx12-hide])))::after { content: none; }
+    /* wardrobe buttons: a picture and a name each, the open one blue */
+    #content #horizontal-tabs { display: flex !important; flex-wrap: wrap; gap: 6px; width: auto !important; height: auto !important; box-sizing: border-box !important; padding: 0 0 8px !important; margin: 0 !important; border: 0 !important; left: 0 !important; transform: none !important; overflow: visible !important; }
+    #content #horizontal-tabs > li, #content #horizontal-tabs > li:hover, #content #horizontal-tabs > li.active { display: block !important; flex: 1 1 0 !important; float: none !important; width: auto !important; min-width: 70px !important; max-width: 110px !important; height: 58px !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+    #content #horizontal-tabs > li::after { content: none !important; }
+    #content #horizontal-tabs > li[data-rbx12-ico="avatars"] { order: 1; } #content #horizontal-tabs > li[data-rbx12-ico="body"] { order: 2; } #content #horizontal-tabs > li[data-rbx12-ico="faces"] { order: 3; } #content #horizontal-tabs > li[data-rbx12-ico="clothing"] { order: 4; } #content #horizontal-tabs > li[data-rbx12-ico="accessories"] { order: 5; } #content #horizontal-tabs > li:not([data-rbx12-ico]) { order: 6; }
     #content#content#content [data-rbx12-hide] { display: none !important; }
     /* keep the Wear buttons under the category menus */
     #content .right-panel .item-card-container { isolation: isolate; }
     #content [data-rbx12-menu] { height: auto !important; min-height: 0 !important; }
-    #content [data-rbx12-menu] [data-rbx12-keep] { color: #095fb5 !important; font: 12px/16px Arial !important; }
-    #content #horizontal-tabs > li > button { display: inline-block !important; width: auto !important; min-width: 0 !important; height: 16px !important; margin: 0 !important; padding: 0 7px !important; background: none !important; border: 0 !important; box-shadow: none !important; vertical-align: top; }
-    #content #horizontal-tabs > li > button .text-lead { color: #095fb5 !important; font: 12px/16px Arial, sans-serif !important; padding: 0 !important; }
-    #content #horizontal-tabs > li > button:hover .text-lead { text-decoration: underline; }
-    #content #horizontal-tabs > li.active > button .text-lead { font-weight: bold !important; }
-    #content #horizontal-tabs > li > button [class*="icon"] { display: none !important; }
-
+    #content #horizontal-tabs > li > button { position: relative; display: block !important; width: 100% !important; min-width: 0 !important; height: 58px !important; box-sizing: border-box !important; margin: 0 !important; padding: 38px 2px 0 !important; border: 1px solid #aaa !important; border-radius: 0 !important; background: #fff linear-gradient(#ffffff, #dddddd) !important; box-shadow: none !important; text-align: center !important; cursor: pointer; overflow: hidden; }
+    #content #horizontal-tabs > li > button::before { content: ""; position: absolute; left: 50%; top: 4px; width: 32px; height: 32px; margin-left: -16px; background: center / 32px no-repeat; }
+    #content #horizontal-tabs > li > button .text-lead { display: block !important; color: #333 !important; font: bold 12px/15px Arial, sans-serif !important; padding: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #content #horizontal-tabs > li > button:hover { border-color: #0852b8 !important; background: #fff linear-gradient(#ffffff, #cfe2f8) !important; }
+    #content #horizontal-tabs:not([data-rbx12-faces], .submenu-open) > li.active > button, #content #horizontal-tabs[data-rbx12-faces] > li[data-rbx12-ico="faces"] > button, #content #horizontal-tabs > li[data-rbx12-open] > button { border-color: #0852b8 !important; background: linear-gradient(#1a7ff0, #0a56c4) !important; }
+    #content #horizontal-tabs:not([data-rbx12-faces], .submenu-open) > li.active > button .text-lead, #content #horizontal-tabs[data-rbx12-faces] > li[data-rbx12-ico="faces"] > button .text-lead, #content #horizontal-tabs > li[data-rbx12-open] > button .text-lead { color: hsl(0 0% 100%) !important; }
+    #content #horizontal-tabs > li > button .text-lead [class*="icon"] { display: none !important; }
+    #content #horizontal-tabs > li[data-rbx12-ico="accessories"] > button::before { background-image: img(ico-accessories.png); }
+    #content #horizontal-tabs > li[data-rbx12-ico="avatars"] > button::before { background-image: img(ico-avatars.png); }
+    #content #horizontal-tabs > li[data-rbx12-ico="body"] > button::before { background-image: img(ico-body.png); }
+    #content #horizontal-tabs > li[data-rbx12-ico="clothing"] > button::before { background-image: img(ico-clothing.png); }
+    #content #horizontal-tabs > li[data-rbx12-ico="faces"] > button::before { background-image: img(ico-faces.png); }
+    #content #horizontal-tabs > li[data-rbx12-ico="recent"] > button::before { background: img(CategorySprite.png) -64px 0 / 192px 64px no-repeat; image-rendering: pixelated; }
+    /* the menu sits under the buttons and pushes the items down instead of covering them */
+    #content .right-panel .tab-horizontal-submenu { position: static !important; width: auto !important; height: auto !important; box-sizing: border-box !important; margin: 0 0 10px !important; padding: 7px !important; border: 1px solid #0852b8 !important; border-radius: 0 !important; background: #f2f2f2 !important; box-shadow: none !important; opacity: 1 !important; overflow: hidden; }
+    #content .right-panel .tab-horizontal-submenu ul { display: flex !important; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; }
+    #content .right-panel .tab-horizontal-submenu ul::before, #content .right-panel .tab-horizontal-submenu ul::after { display: none !important; }
+    #content .right-panel .tab-horizontal-submenu .submenu-row { display: block !important; padding: 0 !important; }
+    #content .right-panel .tab-horizontal-submenu li { float: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 5px 10px !important; border: 1px solid #aaa !important; border-radius: 0 !important; background: #fff !important; color: #095fb5 !important; font: bold 12px/14px Arial, sans-serif !important; list-style: none; cursor: pointer; transition: none !important; }
+    #content .right-panel .tab-horizontal-submenu li:hover, #content .right-panel .tab-horizontal-submenu li.active { border-color: #0852b8 !important; background: linear-gradient(#1a7ff0, #0a56c4) !important; color: hsl(0 0% 100%) !important; }
     #content .right-panel .rbx-tab-content { top: 0 !important; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important; float: none !important; }
     #content .right-panel .tab-pane, #content .right-panel .section-content { background: #fff !important; border: 0 !important; box-shadow: none !important; }
     #content .right-panel ul.hlist { display: grid !important; grid-template-columns: repeat(4, 131px) !important; justify-content: start !important; gap: 14px 0 !important; width: 525px !important; margin: 0 !important; padding: 0 !important; }
@@ -967,6 +981,11 @@ html.rbx12 {
     }
     #content .right-panel .item-card-container:has([class*="equipped"], [class*="icon-check"])::after { content: "Remove"; width: 62px; }
 
+    .rbx12-pose { clear: both; padding-top: 10px; }
+    #content .rbx12-btn { display: inline-block; height: 24px; box-sizing: border-box; margin: 0; padding: 0 12px; border: 1px solid #0852b8; border-radius: 0; background: linear-gradient(#1a7ff0, #0a56c4); color: hsl(0 0% 100%); font: bold 13px/22px Arial, sans-serif; cursor: pointer; }
+    #content .rbx12-btn:hover { background: linear-gradient(#3a93f7, #1565d8); }
+    #content .rbx12-btn:disabled { opacity: .6; cursor: default; }
+    .rbx12-note { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 10000; box-sizing: border-box; max-width: 440px; padding: 8px 14px; border: 1px solid #aaa; background: #fff img(standardBox_01_bkg.png) top repeat-x; color: #000; font: bold 12px/16px Arial, sans-serif; }
     .rbx12-colors { clear: both; padding-top: 24px; }
     .rbx12-colors .body { position: relative; width: 204px; height: 256px; margin: 6px auto 0; }
     .rbx12-colors .body > div { position: absolute; background: #a3a2a5; }
@@ -1010,23 +1029,23 @@ html.rbx12 {
   &[data-rbx12="home"] {
     #content { max-width: 900px; }
     .game-carousel, .game-grid, ul.game-cards, .game-home-page-loading-carousel, .horizontal-scroller.games-list {
-      display: grid !important; grid-template-columns: repeat(4, 160px) !important; grid-auto-flow: row !important; justify-content: space-between !important; gap: 8px 0 !important;
+      display: grid !important; grid-template-columns: repeat(var(--tile-n, 4), var(--tile, 160px)) !important; grid-auto-flow: row !important; justify-content: space-between !important; gap: 8px 0 !important;
       box-sizing: border-box; width: 100% !important; height: auto !important; min-height: 0 !important; margin: -2px 0 12px !important; padding: 8px !important; overflow: visible !important;
       border: 1px solid #aaa; background: #fff img(standardBox_01_bkg.png) top repeat-x !important; transform: none !important;
     }
     .horizontal-scroller.games-list:has(.game-carousel, ul.game-cards) { display: block !important; padding: 0 !important; border: 0; background: none !important; }
     :is(.horizontal-scroll-window, .horizontally-scrollable) { position: static !important; float: none !important; width: auto !important; height: auto !important; overflow: visible !important; transform: none !important; }
-    .game-carousel > *, .game-grid > *, ul.game-cards > *, .game-home-page-loading-carousel > * { float: none !important; min-width: 0 !important; width: 160px !important; max-width: 160px !important; height: auto !important; margin: 0 !important; padding: 0 !important; grid-column: auto !important; grid-row: auto !important; transform: none !important; list-style: none; }
+    .game-carousel > *, .game-grid > *, ul.game-cards > *, .game-home-page-loading-carousel > * { float: none !important; min-width: 0 !important; width: var(--tile, 160px) !important; max-width: var(--tile, 160px) !important; height: auto !important; margin: 0 !important; padding: 0 !important; grid-column: auto !important; grid-row: auto !important; transform: none !important; list-style: none; }
     .game-carousel, .game-grid, ul.game-cards { grid-auto-rows: min-content !important; grid-template-rows: none !important; align-items: start !important; height: auto !important; min-height: 0 !important; }
     .game-carousel > *, .game-grid > *, ul.game-cards > * { min-height: 0 !important; aspect-ratio: auto !important; }
     .game-carousel > :nth-child(n+9 of :not([data-rbx12-slop])), ul.game-cards > :nth-child(n+9 of :not([data-rbx12-slop])), .game-home-page-loading-carousel > :nth-child(n+5) { display: none !important; }
     :is(.game-carousel, .game-grid, ul.game-cards)::before, :is(.game-carousel, .game-grid, ul.game-cards)::after { display: none !important; }
     .scroller, .scroller-new { display: none !important; }
-    :is(.featured-game-container, .featured-game-icon-container, .featured-game-icon-container .thumbnail-2d-container) { width: 160px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; aspect-ratio: auto !important; }
-    :is(.featured-game-icon-container, .featured-game-icon-container .thumbnail-2d-container, .featured-game-icon-container img) { height: 100px !important; }
+    :is(.featured-game-container, .featured-game-icon-container, .featured-game-icon-container .thumbnail-2d-container) { width: var(--tile, 160px) !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; aspect-ratio: auto !important; }
+    :is(.featured-game-icon-container, .featured-game-icon-container .thumbnail-2d-container, .featured-game-icon-container img) { height: var(--tile-h, 100px) !important; }
     .featured-game-icon-container { overflow: hidden; background: #fff !important; }
-    .featured-game-icon-container img { width: 160px !important; object-fit: cover !important; }
-    :is(.info-container, .info-metadata-container, .wide-game-tile-metadata, .base-metadata) { width: 160px !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+    .featured-game-icon-container img { width: var(--tile, 160px) !important; object-fit: cover !important; }
+    :is(.info-container, .info-metadata-container, .wide-game-tile-metadata, .base-metadata) { width: var(--tile, 160px) !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
     :is(.game-card-image-pill, .game-tile-overflow-button) { display: none !important; }
     /* friends row */
     .friends-carousel-container { box-sizing: border-box; height: auto !important; min-height: 0 !important; margin: 0 0 12px !important; padding: 8px !important; border: 1px solid #ccc; overflow: hidden; }
@@ -1047,8 +1066,113 @@ html.rbx12 {
     #content .add-friends-icon-container::before { display: none !important; }
   }
 
-  /* promo boxes found by content.js */
-  #content#content#content [data-rbx12-hide] { display: none !important; }
+  /* ---------- profile boxes of May 2012: sizes and colors from that page's own stylesheet ---------- */
+  .profile-platform-container > div { grid-template-rows: 33px 46px auto auto 1fr auto !important; }
+  #content#content#content .rbx12-prof .rbx12-hd { font: bold 20px Arial, Helvetica, sans-serif !important; }
+  #content#content#content .rbx12-prof .rbx12-tab span { font: 14px/16px Arial, Helvetica, sans-serif !important; }
+  .profile-platform-container > div > .rbx12-status { grid-column: 1; grid-row: 2 / span 2; align-self: stretch; position: relative; box-sizing: border-box; width: 440px; padding: 10px 8px 0; border: 1px solid #aaa; border-width: 0 1px; background: #fff img(standardBox_01_bkg.png) top repeat-x; text-align: center; font: 13px/18px Verdana, sans-serif; }
+  #content .rbx12-status .on { display: block; font: 11px/16px Verdana, sans-serif !important; color: #808080 !important; }
+  #content .rbx12-status .on.yes { color: #f00 !important; }
+  #content .rbx12-status a { color: #095fb5 !important; font-size: 13px; overflow-wrap: anywhere; }
+  .rbx12-status .bc { position: absolute; left: 8px; bottom: 4px; z-index: 3; width: 67px; height: 19px; background: img(overlay_bcOnly.png) left bottom no-repeat; }
+  .profile-platform-container .currently-wearing-avatar-with-background { grid-row: 3 !important; position: relative; z-index: 1; background: none !important; }
+  .profile-platform-container .profile-header-overlay { grid-row: 4 !important; margin: 0 0 10px !important; }
+  .profile-platform-container .user-profile-header-info, .profile-platform-container .user-profile-header > .flex-nowrap { justify-content: center !important; text-align: center; }
+  .profile-platform-container .user-profile-header-info > :first-child { justify-content: center; width: 100%; }
+  .profile-platform-container .user-profile-header-info > :first-child > * { align-items: center; }
+  .profile-platform-container > div > .rbx12-pleft { grid-column: 1; grid-row: 5; width: 440px; min-width: 0; }
+  .profile-platform-container .profile-content { grid-row: 1 / span 5 !important; }
+  .profile-platform-container > div > .rbx12-stuff { grid-column: 1 / -1; grid-row: 6; width: 900px; }
+  .rbx12-prof[hidden], .rbx12-prof [hidden] { display: none !important; }
+  .rbx12-prof { color: #000; font: 12px/15px Verdana, sans-serif; }
+  .rbx12-prof * { box-sizing: border-box; }
+  .rbx12-pbox { margin: 0 0 10px; }
+  .rbx12-tab { display: table; position: relative; z-index: 2; height: 26px; padding-left: 4px; background: img(tab_white_26h_t1.png) left top no-repeat; }
+  .rbx12-tab span { display: block; height: 26px; padding: 5px 19px 0 5px; background: img(tab_white_26h_t2.png) right top no-repeat; color: #000; font: 14px/16px Arial, Helvetica, sans-serif !important; }
+  .rbx12-white { position: relative; top: -1px; padding: 8px; border: 1px solid #ccc; background: #fff; }
+  .rbx12-prof .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 0; }
+  .rbx12-prof .favs .grid { grid-template-columns: repeat(3, 1fr); gap: 10px 0; }
+  .rbx12-prof .badge { display: block; margin: 8px 4px; padding: 0; border-radius: 0; background: none; min-width: 0; text-align: center; overflow-wrap: anywhere; white-space: normal; color: #095fb5; font: 12px/15px Verdana, sans-serif; text-decoration: none; }
+  .rbx12-prof .badge :is(i, img) { display: block; width: 75px; height: 75px; margin: 0 auto 4px; object-fit: contain; }
+  .rbx12-prof .badge:hover, .rbx12-prof .nm a:hover { text-decoration: underline; }
+  .b-administrator i { background: img(badge-administrator.png) center no-repeat; }
+  .b-buildersclub i { background: img(badge-buildersclub.png) center no-repeat; }
+  .b-homestead i { background: img(badge-homestead.png) center no-repeat; }
+  .b-bricksmith i { background: img(badge-bricksmith.png) center no-repeat; }
+  .b-friendship i { background: img(badge-friendship.png) center no-repeat; }
+  .b-veteran i { background: img(badge-veteran.png) center no-repeat; }
+  .rbx12-prof .tile { width: 118px; margin: 0 auto; overflow-wrap: anywhere; }
+  .rbx12-prof .tile img { display: block; width: 110px; height: 110px; margin: 0 auto 4px; object-fit: contain; }
+  .rbx12-prof .nm a { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: #095fb5 !important; font: bold 11px/14px Verdana, sans-serif !important; text-decoration: none; }
+  .rbx12-prof .by { color: #555; font: 10px/14px Verdana, sans-serif; }
+  .rbx12-prof .by a { color: #095fb5 !important; font: inherit !important; }
+  .rbx12-places { padding: 10px; }
+  .rbx12-places .bar { display: block; width: 100%; margin: 1px 0; padding: 2px 12px; border: 1px solid #000; border-radius: 0; background: #ccc; color: #000; font: bold 12px/17px Verdana, sans-serif; letter-spacing: .1em; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .rbx12-places .bar:hover { background: #6e99c9; color: hsl(0 0% 100%); }
+  .rbx12-places .place { padding: 10px 0 8px; }
+  .rbx12-places .play { display: block; width: 212px; height: 54px; margin: 0 auto; background: img(btn_play_54h.png) 0 0 no-repeat; }
+  .rbx12-places .play:hover { background-position: 0 54px; }
+  .rbx12-places .visits { margin-top: 10px; color: #555; font: 12px/20px Verdana, sans-serif; letter-spacing: .1em; text-align: center; }
+  .rbx12-places .pic { display: block; height: 230px; border: 1px solid #555; background: #f2f2f2; overflow: hidden; }
+  .rbx12-places .pic img { display: block; width: 100%; height: 228px; object-fit: cover; }
+  .rbx12-places .about { max-height: 75px; margin-top: 5px; padding: 5px 10px; border: 1px dashed #555; color: #555; font: 12px/20px Verdana, sans-serif; white-space: pre-line; overflow: auto; overflow-wrap: anywhere; }
+  .rbx12-stuff .rbx12-box { display: flex; gap: 10px; padding: 12px; min-height: 300px; }
+  .rbx12-stuff .rbx12-box > :last-child { flex: 1 1 0; min-width: 0; }
+  .rbx12-stuff .menu { flex: none; width: 130px; }
+  .rbx12-stuff .menu button { display: block; width: 110px; margin: 0 0 10px; padding: 3px 10px; border: 1px solid #777; border-radius: 0; background: #fff; color: #777; font: 14px/18px Verdana, sans-serif; text-align: left; cursor: pointer; }
+  .rbx12-stuff .menu button:hover { border-color: #000; color: #000; }
+  .rbx12-stuff .menu button.sel { border-color: #000; background: #6e99c9; color: hsl(0 0% 100%); }
+  .rbx12-stuff .view { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 0; align-items: start; }
+  .rbx12-stuff .view p { grid-column: 1 / -1; margin: 20px 0; text-align: center; font: 12px Verdana, sans-serif; color: #555; }
+  .rbx12-stuff .pager { margin: 12px 0 0; text-align: center; }
+  .rbx12-stuff .pager button { margin: 0 8px; padding: 0; border: 0; background: none; color: #095fb5; font: 12px Verdana, sans-serif; cursor: pointer; }
+
+  /* ---------- My ROBLOX in three columns, March 2012 ---------- */
+  &[data-rbx12="home"] {
+    #content { position: relative; min-height: var(--rbx12-min, 550px) !important; }
+    .rbx12-home { width: 210px; box-sizing: border-box; }
+    #content :has([data-rbx12-best], [data-rbx12-recent]) { position: static !important; transform: none !important; contain: none !important; }
+    /* My Best Friends, under your character */
+    #content [data-rbx12-best] { position: absolute !important; left: 5px; top: var(--rbx12-left, 330px); width: 210px !important; height: auto !important; box-sizing: border-box; margin: 0 !important; padding: 6px !important; border: 1px solid #aaa !important; background: #fff !important; overflow: hidden; }
+    #content [data-rbx12-best] .friends-carousel-container { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    #content [data-rbx12-best] .people-list-header { margin: 0 0 6px !important; padding: 0 !important; display: flex !important; align-items: center; justify-content: space-between; }
+    #content [data-rbx12-best] .people-list-header h2 { height: 18px !important; padding: 0 !important; background: none !important; font-size: 0 !important; }
+    #content [data-rbx12-best] .people-list-header h2::before { content: "My Best Friends"; font: bold 14px/18px Arial, sans-serif; color: #333; }
+    #content [data-rbx12-best] .people-list-header h2 * { display: none !important; }
+    #content [data-rbx12-best] .people-list-header .see-all-link-icon { margin: 0 !important; }
+    #content [data-rbx12-best] :is(.friends-carousel-list-container, .friends-carousel-list-container-not-full) { display: block !important; height: auto !important; }
+    #content [data-rbx12-best] :is(.friends-carousel-list-container, .friends-carousel-list-container-not-full) > :nth-child(n+10) { display: none !important; }
+    #content [data-rbx12-best] .friends-carousel-tile { width: 100% !important; margin: 0 0 6px !important; text-align: left; }
+    #content [data-rbx12-best] .friends-carousel-tile > button { display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    #content [data-rbx12-best] .friends-carousel-tile > button > * { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px; }
+    #content [data-rbx12-best] .friends-carousel-tile :is(.avatar, .avatar-card-link, .avatar-card-image, .avatar-card-fullbody, .thumbnail-2d-container, img) { flex: none; width: 48px !important; height: 48px !important; min-width: 0 !important; }
+    #content [data-rbx12-best] .friends-carousel-tile-labels { flex: 1 1 0; display: block !important; width: auto !important; min-width: 0; margin: 0 !important; text-align: left; }
+    #content [data-rbx12-best] .friends-carousel-tile-labels > * { justify-content: flex-start !important; }
+    #content [data-rbx12-best] .friends-carousel-tile-labels span:first-child { color: #095fb5; font: bold 12px/15px Verdana, sans-serif !important; }
+    #content [data-rbx12-best] .add-friends-icon-container { width: 48px !important; height: 48px !important; margin: 0 !important; }
+    /* Recently Played Games, on the right */
+    &[data-rbx12-cols] {
+      --tile: 138px; --tile-h: 86px; --tile-n: 3;
+      #content > :not(.rbx12-side) { margin-right: 220px !important; }
+      #content :is(.game-carousel, ul.game-cards) > :nth-child(9 of :not([data-rbx12-slop])) { display: block !important; }
+    }
+    #content [data-rbx12-recent] { position: absolute !important; right: 5px; top: 10px; width: 210px !important; margin: 0 !important; box-sizing: border-box; padding: 6px !important; border: 1px solid #aaa; background: #fff; --tile: 196px; --tile-h: 34px; }
+    #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] { height: auto !important; margin: 0 0 6px !important; }
+    #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] > :first-child { height: auto !important; padding: 0 !important; background: none !important; }
+    #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] > :first-child * { font: bold 14px/18px Arial, sans-serif !important; }
+    #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] > :first-child > * { display: none !important; }
+    #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] > :first-child::before { content: "Recently Played Games"; color: #333; font: bold 14px/18px Arial, sans-serif; }
+    #content [data-rbx12-best] .friends-carousel-tile:has([data-testid="presence-icon"], .avatar-status .online, .avatar-status .icon-online, .avatar-status .icon-game, .avatar-status .icon-studio) .friends-carousel-tile-labels::after { content: "[Online]"; display: block; color: #000; font: 12px/15px Verdana, sans-serif; }
+    #content [data-rbx12-recent] :is(.game-carousel, .game-grid, ul.game-cards) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    #content [data-rbx12-recent] :is(.game-carousel, .game-grid, ul.game-cards) > * { margin: 0 0 6px !important; padding: 0 !important; }
+    #content [data-rbx12-recent] :is(.game-card-link, .featured-game-container) { position: relative; display: block !important; min-height: 34px !important; padding-left: 57px !important; box-sizing: border-box; }
+    #content [data-rbx12-recent] :is(.game-card-thumb-container, .featured-game-icon-container) { position: absolute !important; left: 0; top: 2px; width: 50px !important; height: 31px !important; }
+    #content [data-rbx12-recent] :is(.game-card-thumb-container, .featured-game-icon-container) :is(.thumbnail-2d-container, img) { width: 50px !important; height: 31px !important; }
+    #content [data-rbx12-recent] :is(.game-card-name, .game-card-info, .info-container, .info-metadata-container, .wide-game-tile-metadata, .base-metadata) { width: auto !important; margin-top: 0 !important; }
+    #content [data-rbx12-recent] .game-card-info .playing-counts-label { color: #000 !important; font-size: 11px !important; }
+  }
+
+  /* promo boxes found by content.js */  #content#content#content [data-rbx12-hide] { display: none !important; }
 
   /* the play button is a bare green stub until its text arrives */
   [data-testid="play-button-loading"] { visibility: hidden !important; }

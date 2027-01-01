@@ -297,44 +297,54 @@
   if (window.top !== window) return;
   const cdn = (hash) => { let i = 31; for (const c of hash) i ^= c.charCodeAt(0); return `https://t${i % 8}.rbxcdn.com/${hash}`; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const VERSION = 1;
   let db = null;
-  const store = () => db || (db = new Promise((done) => { // finished pictures are kept, so each avatar is drawn once
-    const r = indexedDB.open('rbx12-avatars', VERSION);
-    r.onupgradeneeded = () => { for (const n of [...r.result.objectStoreNames]) r.result.deleteObjectStore(n); r.result.createObjectStore('p'); };
-    r.onsuccess = () => done(r.result); r.onerror = () => done(null);
+  const store = () => db || (db = new Promise((done) => { // finished pictures are kept, so each look is drawn once
+    indexedDB.deleteDatabase('rbx12-avatars'); // the first version could not tell one look from the next
+    const r = indexedDB.open('rbx12-looks', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('p');
+    r.onsuccess = () => done(r.result); r.onerror = r.onblocked = () => done(null);
   }));
   const keep = async (key, value) => { const d = await store(); if (d) try { d.transaction('p', 'readwrite').objectStore('p').put(value, key); } catch (e) { /* full */ } };
   const recall = async (key) => { const d = await store(); return d ? new Promise((done) => { const r = d.transaction('p').objectStore('p').get(key); r.onsuccess = () => done(r.result); r.onerror = () => done(null); }) : null; };
 
-  async function make(id) {
-    const old = await recall(id);
-    if (old && Date.now() - old.when < 36e5) return old.url;
+  // Roblox names a picture after what the person is wearing, the same in every size: two looks never share a name.
+  const nameOf = (src) => (src.match(/-([0-9A-F]{16,})-/i) || [])[1] || '';
+
+  async function make(key, name) {
+    const old = await recall(key);
+    if (old && (name ? old.name === name : Date.now() - old.when < 36e5)) return old;
+    const changed = old && name && old.name && old.name !== name && old.next !== name;
     let file = '';
     for (let n = 0; n < 7 && !file; n++) {
-      const r = await fetch('https://thumbnails.roblox.com/v1/users/avatar-3d?userId=' + id, { credentials: 'include' });
+      const r = await fetch('https://thumbnails.roblox.com/v1/users/avatar-3d?userId=' + key, { credentials: 'include' });
       if (r.status === 429) { await wait(15000); continue; }
       const j = await r.json();
-      if (j.errors || j.state === 'Error' || j.state === 'Blocked') return '';
-      if (j.state === 'Completed' && j.imageUrl) file = j.imageUrl; else await wait(1500 + n * 1000);
+      if (j.errors || j.state === 'Error' || j.state === 'Blocked') return null;
+      if (j.state !== 'Completed' || !j.imageUrl) await wait(1500 + n * 1000);
+      else if (changed && j.imageUrl === old.file) { // new clothes, but still the old model: give Roblox a moment
+        if (n > 2) { keep(key, { ...old, next: name }); return null; }
+        await wait(2500);
+      } else file = j.imageUrl;
     }
-    if (!file) return '';
-    if (old && old.file === file) { keep(id, { ...old, when: Date.now() }); return old.url; }
+    if (!file) return null;
+    if (old && old.file === file) { const same = { file, url: old.url, name: name || old.name, when: Date.now() }; keep(key, same); return same; }
     const j = await fetch(file).then((r) => r.json());
     const [obj, mtl] = await Promise.all([j.obj, j.mtl].map((x) => fetch(cdn(x)).then((r) => r.text())));
-    const pictures = {};
-    await Promise.all((j.textures || []).map(async (x) => { const b = await fetch(cdn(x)).then((r) => r.blob()); pictures[x] = await createImageBitmap(b, { premultiplyAlpha: 'none' }); }));
-    const { url } = picture(obj, mtl, pictures);
-    if (url) keep(id, { file, url, when: Date.now() });
-    return url || '';
+    const textures = {};
+    await Promise.all((j.textures || []).map(async (x) => { const b = await fetch(cdn(x)).then((r) => r.blob()); textures[x] = await createImageBitmap(b, { premultiplyAlpha: 'none' }); }));
+    const { url } = picture(obj, mtl, textures);
+    if (!url) return null;
+    const made = { file, url, name, when: Date.now() };
+    keep(key, made);
+    return made;
   }
 
-  const pictures = new Map(), line = [];
+  const pictures = new Map(), asked = new Set(), line = []; // pictures: null while one is being drawn
   let busy = 0;
   function next() {
     while (busy < 2 && line.length) {
-      const id = line.shift(); busy++;
-      make(id).catch(() => '').then((url) => { pictures.set(id, url); busy--; next(); look(); });
+      const [key, name] = line.shift(); busy++;
+      make(key, name).catch(() => null).then((p) => { pictures.set(key, { url: p ? p.url : '', name }); busy--; next(); look(); });
     }
   }
   // Whole-body pictures everywhere, and the friend lists, which showed the whole person in 2012.
@@ -343,26 +353,32 @@
   function owner(img) {
     const a = img.closest('a[href*="/users/"]') || (img.closest('.avatar-card, li, .friends-carousel-tile, [class*="friend"]') || document.createElement('i')).querySelector('a[href*="/users/"]');
     const m = (a && a.getAttribute('href').match(/\/users\/(\d+)/)) || location.pathname.match(/\/users\/(\d+)\/profile/);
-    if (m) return m[1];
-    if (!/\/my\/avatar/.test(location.pathname)) return '';
-    const mine = document.querySelector('#rbx12-nav a[href*="/users/"][href*="/profile"], #rbx12-header a[href*="/users/"][href*="/profile"], [id^="rbx12"] a[href*="/profile"]'); // this page carries no user tag
-    return mine ? (mine.getAttribute('href').match(/\/users\/(\d+)/) || [])[1] || '' : '';
+    return m ? m[1] : '';
   }
+  // The avatar editor keeps Roblox's own live pictures, so every change and every saved outfit shows as it is.
+  const editor = () => /^(\/[a-z]{2}(-[a-z]{2})?)?\/(my\/)?avatar\/?$/i.test(location.pathname);
   function look() {
-    if (!root.classList.contains('rbx12') || !root.classList.contains('rbx12-in')) return;
+    if (!root.classList.contains('rbx12') || !root.classList.contains('rbx12-in') || editor()) return;
     for (const img of document.querySelectorAll(`${WHOLE}, ${FRIENDS}`)) {
       const src = img.getAttribute('src') || '';
       if (!/rbxcdn\.com/.test(src) || img.closest('.react-chat-root')) continue;
-      const id = owner(img);
-      if (!id) continue;
-      const url = pictures.get(id);
-      if (url === undefined) { if (pictures.size + line.length < 60 && !line.includes(id)) { line.push(id); pictures.set(id, null); } } else if (url && img.dataset.rbx12Pose !== id + src) {
-        img.style.setProperty('content', `url("${url}")`); img.style.setProperty('object-fit', 'contain', 'important'); img.dataset.rbx12Pose = id + src;
+      const key = owner(img), name = nameOf(src);
+      let have = key ? pictures.get(key) : undefined;
+      const fits = have && have.name === name;
+      if (key && have !== null && !fits && !asked.has(key + name) && (pictures.size < 60 || have)) {
+        asked.add(key + name); line.push([key, name]); pictures.set(key, null); have = null;
+      }
+      const url = have && fits ? have.url : ''; // anything that doesn't match keeps Roblox's own picture
+      if (url && img.dataset.rbx12Pose !== key + name) {
+        img.style.setProperty('content', `url("${url}")`); img.style.setProperty('object-fit', 'contain', 'important'); img.dataset.rbx12Pose = key + name;
+      } else if (!url && img.dataset.rbx12Pose) {
+        img.style.removeProperty('content'); img.style.removeProperty('object-fit'); delete img.dataset.rbx12Pose;
       }
     }
     next();
   }
   let soon = 0;
-  new MutationObserver(() => { if (!soon) soon = setTimeout(() => { soon = 0; look(); }, 250); }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
+  const later = () => { if (!soon) soon = setTimeout(() => { soon = 0; look(); }, 250); };
+  new MutationObserver(later).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
   look();
 })();
