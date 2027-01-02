@@ -23,7 +23,7 @@
   <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> Chrome &nbsp;&nbsp;
   <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> Edge<br>
   I use it in Brave. Chrome and Edge should work too.<br>
-  Free, no account needed. <a href="https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27">VirusTotal: 0 of 66</a>
+  Free, no account needed. <a href="https://www.virustotal.com/gui/file/f2a3457c3109297714c037d2e69487534b85c588dfc249baf16f0dcff5a0ea37">VirusTotal: 0 of 66</a>
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ Click the **gear** at the top right of Roblox.
 
 ## Is it safe?
 
-- **Scanned:** **0 out of 66** antivirus scanners on VirusTotal flagged the **v1.1.6** download. [**See the full report**](https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
+- **Scanned:** **0 out of 66** antivirus scanners on VirusTotal flagged the **v1.1.7** download. [**See the full report**](https://www.virustotal.com/gui/file/f2a3457c3109297714c037d2e69487534b85c588dfc249baf16f0dcff5a0ea37), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
 - **Collects nothing.** It only runs on roblox.com, Roblox's help site and the Developer Forum, and it only talks to Roblox.
 - **Never asks for your password.** You log in on Roblox like normal.
 - **All the code is here** for anyone to read.
@@ -160,10 +160,10 @@ Run this in PowerShell, in the folder with the zip:
 Get-FileHash oldblox.zip
 ```
 
-For **v1.1.6** it should say:
+For **v1.1.7** it should say:
 
 ```
-928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27
+f2a3457c3109297714c037d2e69487534b85c588dfc249baf16f0dcff5a0ea37
 ```
 
 </details>
