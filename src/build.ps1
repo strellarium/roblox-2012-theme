@@ -1,7 +1,7 @@
-# Builds ..\roblox-2012-theme from src: inlines every img(name) as a data URI.
+# Builds ..\oldblox from src: inlines every img(name) as a data URI.
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot
-$out = Join-Path (Split-Path $src) 'roblox-2012-theme'
+$out = Join-Path (Split-Path $src) 'oldblox'
 New-Item -ItemType Directory -Force $out | Out-Null
 # The pictures are kept in sprites.zip; the first build unpacks them to src\img.
 if (-not (Test-Path "$src\img")) { Expand-Archive "$src\sprites.zip" $src }

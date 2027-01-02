@@ -1,4 +1,4 @@
-// ROBLOX 2012 theme: turns the theme on, builds the 2012 header, side columns and footer.
+// Oldblox: turns the theme on, builds the 2012 header, side columns and footer.
 (() => {
   'use strict';
   let root = document.documentElement; // newer pages can replace <html> and <body> outright while loading, so tick() refreshes this
@@ -82,7 +82,7 @@
       box.addEventListener('change', () => { setOption(k, box.checked); if (store) store.local.set({ [k]: box.checked }); });
       return h('label', { title }, box, text);
     };
-    const menu = h('div', { class: 'menu' }, h('b', {}, '2012 Theme'), one('filter', 'Classic only', 'Hide slop games, copied items and newer kinds of item, and show classic games'), one('dark', 'Dark version', 'Dark version of the site'));
+    const menu = h('div', { class: 'menu' }, h('b', {}, 'Oldblox'), one('filter', 'Classic only', 'Hide slop games, copied items and newer kinds of item, and show classic games'), one('dark', 'Dark version', 'Dark version of the site'));
     const gear = h('button', { type: 'button', title: 'Theme settings', 'aria-label': 'Theme settings', 'aria-expanded': 'false' });
     const wrap = h('div', { id: 'rbx12-opts' }, gear, menu);
     const open = (on) => { wrap.toggleAttribute('data-open', on); gear.setAttribute('aria-expanded', String(on)); };
