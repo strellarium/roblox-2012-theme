@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Oldblox",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Makes roblox.com look like it did in 2012, using the original 2012 sprites and styles.",
   "icons": { "128": "icon128.png" },
   "action": { "default_title": "Oldblox", "default_popup": "popup.html" },

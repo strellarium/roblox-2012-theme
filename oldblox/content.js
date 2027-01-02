@@ -862,7 +862,7 @@
       const order = CLASSIC_GAMES.map((id, i) => [((i + 1) * 7919 + day * 104729) % 9973, id]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
       const d = await getJSON('https://games.roblox.com/v1/games?universeIds=' + order.join(','));
       const by = new Map((d.data || []).map((g) => [String(g.id), g]));
-      const pick = order.map((id) => by.get(id)).filter((g) => g && g.playing > 0).slice(0, 8);
+      const pick = order.map((id) => by.get(id)).filter((g) => g && g.playing > 0).slice(0, 9);
       if (!pick.length) return;
       const pics = new Map();
       classics.replaceChildren(h('div', { class: 'ttl' }, h('span', {}, 'Classic ROBLOX Games')), h('div', { class: 'tiles' }, ...pick.map((g) => {

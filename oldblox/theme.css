@@ -496,7 +496,7 @@ html.rbx12:not(.rbx12-live) {
     white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis; display: block !important; width: var(--tile, 160px) !important;
   }
   .game-card-info { bottom: auto !important; position: static !important; margin: 0 !important; height: 15px !important; line-height: 15px !important; padding: 0 !important; display: block !important; }
-  .game-card-info .icon-votes-gray, .game-card-info .vote-percentage-label, .game-card-info .icon-playing-counts-gray { display: none !important; }
+  .game-card-info :is(.icon-votes-gray, .vote-percentage-label, .no-vote, .icon-playing-counts-gray) { display: none !important; }
   .game-card-info .playing-counts-label { color: var(--text-f00) !important; font: 12px Arial !important; margin: 0 !important; padding: 0 !important; }
   .game-card-info .playing-counts-label::after { content: " players online"; }
 
@@ -1232,7 +1232,7 @@ html.rbx12:not(.rbx12-live) {
     .featured-game-icon-container { overflow: hidden; background: var(--bg-fff) !important; }
     .featured-game-icon-container img { width: var(--tile, 160px) !important; object-fit: cover !important; }
     :is(.info-container, .info-metadata-container, .wide-game-tile-metadata, .base-metadata) { width: var(--tile, 160px) !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
-    :is(.game-card-image-pill, .game-tile-overflow-button) { display: none !important; }
+    :is(.game-card-image-pill, .game-tile-overflow-button, .game-card-info[data-testid="game-tile-stats-rating"]) { display: none !important; }
     /* friends row */
     .friends-carousel-container { box-sizing: border-box; height: auto !important; min-height: 0 !important; margin: 0 0 12px !important; padding: 8px !important; border: 1px solid var(--line-ccc); overflow: hidden; }
     :is(.friends-carousel-list-container, .friends-carousel-list-container-not-full) { display: flex !important; flex-wrap: nowrap; justify-content: flex-start !important; gap: 0 !important; overflow: hidden; }
@@ -1364,8 +1364,13 @@ html.rbx12:not(.rbx12-live) {
     #content [data-rbx12-recent] .home-sort-header-container [data-testid="section-header-title-subtitle-container"] > :first-child::before { content: "Recently Played Games"; color: var(--text-333); font: bold 14px/18px Arial, sans-serif; }
     #content [data-rbx12-best] .friends-carousel-tile:has([data-testid="presence-icon"], .avatar-status .online, .avatar-status .icon-online, .avatar-status .icon-game, .avatar-status .icon-studio) .friends-carousel-tile-labels::after { content: "[Online]"; display: block; color: var(--text-000); font: 12px/15px Verdana, sans-serif; }
     #content [data-rbx12-recent] :is(.game-carousel, .game-grid, ul.game-cards) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
-    #content [data-rbx12-recent] :is(.game-carousel, .game-grid, ul.game-cards) > * { margin: 0 0 6px !important; padding: 0 !important; }
+    #content [data-rbx12-recent] { overflow: hidden; }
+    /* one list going down, whichever way Roblox lays the row out */
+    #content [data-rbx12-recent] :has(.game-card-link):not([hidden], li, .list-item, .grid-tile, .hover-game-tile, .game-card, .game-tile, .game-card-container, .featured-game-container) { display: block !important; position: static !important; float: none !important; columns: auto !important; border: 0 !important; background: none !important; width: auto !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+    #content [data-rbx12-recent] :is(li, .list-item, .grid-tile, .hover-game-tile, .game-card, .game-tile) { float: none !important; position: relative !important; inset: auto !important; transform: none !important; width: 196px !important; max-width: 196px !important; height: auto !important; min-height: 0 !important; margin: 0 0 6px !important; padding: 0 !important; }
     #content [data-rbx12-recent] :is(.game-card-link, .featured-game-container) { position: relative; display: block !important; min-height: 34px !important; padding-left: 57px !important; box-sizing: border-box; }
+    #content [data-rbx12-recent] .featured-game-container .game-card-link { position: static; padding-left: 0 !important; }
+    #content [data-rbx12-recent] :is(li, .list-item, .grid-tile, .hover-game-tile, .game-card, .game-tile):nth-child(n+10) { display: none !important; }
     #content [data-rbx12-recent] :is(.game-card-thumb-container, .featured-game-icon-container) { position: absolute !important; left: 0; top: 2px; width: 50px !important; height: 31px !important; }
     #content [data-rbx12-recent] :is(.game-card-thumb-container, .featured-game-icon-container) :is(.thumbnail-2d-container, img) { width: 50px !important; height: 31px !important; }
     #content [data-rbx12-recent] :is(.game-card-name, .game-card-info, .info-container, .info-metadata-container, .wide-game-tile-metadata, .base-metadata) { width: auto !important; margin-top: 0 !important; }
@@ -1651,10 +1656,12 @@ html.rbx12:not(.rbx12-live) {
   .rbx12-classics { margin: 5px 0 12px; }
   .rbx12-classics .ttl { height: 31px; background: var(--i-tab_white_31h_t1-png) left -62px no-repeat; width: fit-content; position: relative; z-index: 1; }
   .rbx12-classics .ttl span { display: block; height: 31px; margin-left: 4px; padding: 6px 16px 0 5px; box-sizing: border-box; font: bold 16px/19px Arial; color: var(--text-333); background: var(--i-tab_white_31h_t2-png) right -62px no-repeat; }
-  .rbx12-classics .tiles { display: grid; grid-template-columns: repeat(4, 160px); justify-content: space-between; gap: 8px 0; margin-top: -2px; padding: 8px; border: 1px solid var(--line-aaa); background: var(--bg-fff) var(--i-standardBox_01_bkg-png) top repeat-x; }
-  .rbx12-classics .tiles a { display: block; width: 160px; overflow: hidden; text-decoration: none !important; }
+  .rbx12-classics .tiles { display: grid; grid-template-columns: repeat(var(--tile-n, 4), var(--tile, 160px)); justify-content: space-between; gap: 8px 0; margin-top: -2px; padding: 8px; border: 1px solid var(--line-aaa); background: var(--bg-fff) var(--i-standardBox_01_bkg-png) top repeat-x; }
+  .rbx12-classics .tiles a { display: block; width: var(--tile, 160px); overflow: hidden; text-decoration: none !important; }
+  /* two rows of four, or three rows of three beside Recently Played */
+  &:not([data-rbx12-cols]) .rbx12-classics .tiles a:nth-child(n+9) { display: none; }
   /* some of these pictures were uploaded with blank edges, so trim a sliver */
-  .rbx12-classics img { display: block; width: 160px; height: 100px; object-fit: cover; object-view-box: inset(3%); background: var(--bg-eee); }
+  .rbx12-classics img { display: block; width: var(--tile, 160px); height: var(--tile-h, 100px); object-fit: cover; object-view-box: inset(3%); background: var(--bg-eee); }
   .rbx12-classics b { display: block; margin-top: 3px; font: bold 12px/15px Arial; color: var(--text-095fb5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rbx12-classics a:hover b { text-decoration: underline; }
   .rbx12-classics a > span { display: block; font: 12px/15px Arial; color: var(--text-f00); }
