@@ -1,30 +1,30 @@
-![2012 Theme for Roblox](screenshots/banner.png)
+![Oldblox: bring back old Roblox](screenshots/banner.png)
 
-# 2012 Theme for Roblox
+# Oldblox
 
-Turns the Roblox website back into the old one. You get the blue header, the slanted tabs, the green Play button, Tix in the corner, the catalog, Builders Club and even the old forum.
+Oldblox turns the Roblox website back into the 2012 one. You get the blue header, the slanted tabs, the green Play button, Tix in the corner, the catalog, Builders Club and even the old forum.
 
 It's a browser extension that restyles the real roblox.com. You use your own account, and your games, friends and messages all still work.
 
-**[Download the latest version](https://github.com/strellarium/roblox-2012-theme/releases/latest/download/roblox-2012-theme.zip)** · [How to install](#how-to-install) · [What it changes](#what-it-changes) · [Questions](#questions)
+**[Download the latest version](https://github.com/strellarium/oldblox/releases/latest/download/oldblox.zip)** · [How to install](#how-to-install) · [What it changes](#what-it-changes) · [Questions](#questions)
 
 ## Before and after
 
-Same pages, same day. Roblox as it is now on the left, and with the theme on the right. Click a picture to see it full size.
+Same pages, same day. Roblox as it is now on the left, and with Oldblox on the right. Click a picture to see it full size.
 
-![Roblox games page now and with the 2012 theme](screenshots/compare-games.png)
+![Roblox games page now and with Oldblox](screenshots/compare-games.png)
 
 ![Roblox Marketplace now and as the old 2012 catalog](screenshots/compare-catalog.png)
 
-![Roblox game page now and with the 2012 theme](screenshots/compare-game.png)
+![Roblox game page now and with Oldblox](screenshots/compare-game.png)
 
-![Roblox item page now and with the 2012 theme](screenshots/compare-item.png)
+![Roblox item page now and with Oldblox](screenshots/compare-item.png)
 
 ![Roblox Developer Forum now and as the old ROBLOX Forum](screenshots/compare-forum.png)
 
 Profiles are built from the real May 2012 profile page, with the original ROBLOX badges:
 
-![A Roblox profile with the 2012 theme, with Active Places and ROBLOX Badges](screenshots/profile.png)
+![A Roblox profile with Oldblox, with Active Places and ROBLOX Badges](screenshots/profile.png)
 
 The plain screenshots are in the [screenshots folder](screenshots).
 
@@ -32,7 +32,7 @@ The plain screenshots are in the [screenshots folder](screenshots).
 
 You need a computer with Brave, Chrome, Edge or another Chromium browser. It takes about a minute.
 
-1. **Download** [roblox-2012-theme.zip](https://github.com/strellarium/roblox-2012-theme/releases/latest/download/roblox-2012-theme.zip) and unzip it. Put the folder somewhere it can stay, like Documents, because the browser reads the theme from there.
+1. **Download** [oldblox.zip](https://github.com/strellarium/oldblox/releases/latest/download/oldblox.zip) and unzip it. Put the folder somewhere it can stay, like Documents, because the browser reads the theme from there.
 2. **Open your extensions page.** Copy the address for your browser into the address bar and press Enter:
 
    | Browser | Address |
@@ -42,14 +42,14 @@ You need a computer with Brave, Chrome, Edge or another Chromium browser. It tak
    | Edge | `edge://extensions` |
 
 3. **Turn on Developer mode.**
-4. **Click Load unpacked** and pick the `roblox-2012-theme` folder. It's the one with `manifest.json` inside.
+4. **Click Load unpacked** and pick the `oldblox` folder. It's the one with `manifest.json` inside.
 5. **Refresh Roblox.** Done.
 
 ![The extensions page with Developer mode marked 3 and Load unpacked marked 4](screenshots/install.png)
 
-**Updating:** download the new zip, replace the old folder with the new one, then click the reload arrow on the theme's card on the extensions page.
+**Updating:** download the new zip, replace the old folder with the new one, then click the reload arrow on the Oldblox card on the extensions page.
 
-**Removing:** click Remove on the theme's card. To switch it off for a while, click its icon in the toolbar.
+**Removing:** click Remove on the Oldblox card. To switch it off for a while, click its icon in the toolbar.
 
 ### If it doesn't show up
 
@@ -79,7 +79,7 @@ It also hides newer things that weren't there in 2012, like Try On, the 3D butto
 
 Click the gear at the top right of Roblox.
 
-![The theme's settings menu, with Classic only and Dark version](screenshots/settings.png)
+![The Oldblox settings menu, with Classic only and Dark version](screenshots/settings.png)
 
 - **Classic only** is on to begin with. Recommendations show games made before 2017, and copycat items are hidden from the catalog. You can still search for and play anything.
 - **Dark version** is for night time. The 2012 site never had one, so this is a guess at how it might have looked.
@@ -104,7 +104,7 @@ Brave. Chrome and Edge run the same kind of extension, so it should work there, 
 A few newer things stay because you need them, like the search box in the header, likes and dislikes, and extra catalog filters. Some pages, such as groups, had no 2012 screenshot to copy, so they're a best match.
 
 **Something looks broken.**
-Roblox changes its site often, and that can break things. [Open an issue](https://github.com/strellarium/roblox-2012-theme/issues) with a screenshot and the page's address. Cover anything private first.
+Roblox changes its site often, and that can break things. [Open an issue](https://github.com/strellarium/oldblox/issues) with a screenshot and the page's address. Cover anything private first.
 
 ## Building it yourself
 
@@ -114,7 +114,7 @@ Edit the files in `src`, then run this on Windows:
 powershell -ExecutionPolicy Bypass -File src\build.ps1
 ```
 
-The finished extension goes to `roblox-2012-theme`. The pictures are in `src/sprites.zip`, and the first build unpacks them to `src/img`.
+The finished extension goes to `oldblox`. The pictures are in `src/sprites.zip`, and the first build unpacks them to `src/img`.
 
 ## Credits
 
