@@ -9,13 +9,21 @@
   Same account, same games, same friends. Just the old look.
 </p>
 
+> [!NOTE]
+> **Heads up:** Roblox changes stuff a lot, so this can get kinda janky. I keep fixing it whenever I get the chance. If you need me for anything, I'm here:
+>
+> <a href="https://x.com/EdehEstrella"><img src="screenshots/icon-twitter.svg" height="24" align="top" alt="Twitter"></a> [**@EdehEstrella**](https://x.com/EdehEstrella) on Twitter &nbsp;&nbsp; <a href="#readme"><img src="screenshots/icon-discord.svg" height="24" align="top" alt="Discord"></a> **@edeh** on Discord
+
 <p align="center">
   <a href="https://github.com/strellarium/Oldblox/releases/latest/download/oldblox.zip"><img src="screenshots/download.png" width="310" alt="Download Oldblox"></a>
 </p>
 
 <p align="center">
-  <b>Free</b> · <b>Brave, Chrome and Edge</b> · <b>No account needed</b><br>
-  <a href="https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27"><b>VirusTotal: clean, 0 of 66</b></a>
+  <a href="#install"><img src="screenshots/browser-brave.png" height="24" align="top" alt="Brave"></a> Brave &nbsp;&nbsp;
+  <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> Chrome &nbsp;&nbsp;
+  <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> Edge<br>
+  I use it in Brave. Chrome and Edge should work too.<br>
+  Free, no account needed. <a href="https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27">VirusTotal: 0 of 66</a>
 </p>
 
 <p align="center">
@@ -38,9 +46,9 @@
 
 | Browser | Paste this |
 |---|---|
-| **Brave** | `brave://extensions` |
-| **Chrome** | `chrome://extensions` |
-| **Edge** | `edge://extensions` |
+| <a href="#install"><img src="screenshots/browser-brave.png" height="24" align="top" alt="Brave"></a> **Brave** | `brave://extensions` |
+| <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> **Chrome** | `chrome://extensions` |
+| <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> **Edge** | `edge://extensions` |
 
 **3. Turn on Developer mode.**
 
