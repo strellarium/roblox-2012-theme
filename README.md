@@ -1,112 +1,192 @@
-![Oldblox: bring back old Roblox](screenshots/banner.png)
+<p align="center">
+  <img src="screenshots/banner.png" alt="Oldblox, 2012 theme. Unofficial fan project.">
+</p>
 
-# Oldblox
+<h1 align="center">Oldblox: 2012 Roblox theme</h1>
 
-Oldblox turns the Roblox website back into the 2012 one. You get the blue header, the slanted tabs, the green Play button, Tix in the corner, the catalog, Builders Club and even the old forum.
+<p align="center">
+  <b>Makes the real Roblox website look like 2012 again.</b><br>
+  Same account, same games, same friends. Just the old look.
+</p>
 
-It's a browser extension that restyles the real roblox.com. You use your own account, and your games, friends and messages all still work.
+<p align="center">
+  <a href="https://github.com/strellarium/Oldblox/releases/latest/download/oldblox.zip"><img src="screenshots/download.png" width="310" alt="Download Oldblox"></a>
+</p>
 
-**[Download the latest version](https://github.com/strellarium/oldblox/releases/latest/download/oldblox.zip)** · [How to install](#how-to-install) · [What it changes](#what-it-changes) · [Questions](#questions)
+<p align="center">
+  <b>Free</b> · <b>Brave, Chrome and Edge</b> · <b>No account needed</b><br>
+  <a href="https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27"><b>VirusTotal: clean, 0 of 66</b></a>
+</p>
 
-## Before and after
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#now-vs-2012"><b>Now vs 2012</b></a> ·
+  <a href="#what-you-get"><b>What you get</b></a> ·
+  <a href="#is-it-safe"><b>Is it safe?</b></a> ·
+  <a href="#questions"><b>Questions</b></a>
+</p>
 
-Same pages, same day. Roblox as it is now on the left, and with Oldblox on the right. Click a picture to see it full size.
+---
 
-![Roblox games page now and with Oldblox](screenshots/compare-games.png)
+## Install
 
-![Roblox Marketplace now and as the old 2012 catalog](screenshots/compare-catalog.png)
+**Takes about a minute. You need a computer, not a phone.**
 
-![Roblox game page now and with Oldblox](screenshots/compare-game.png)
+**1. Download** [**oldblox.zip**](https://github.com/strellarium/Oldblox/releases/latest/download/oldblox.zip), then right-click it and pick **Extract All**. Keep the folder somewhere it can stay, like Documents.
 
-![Roblox item page now and with Oldblox](screenshots/compare-item.png)
+**2. Open your extensions page.** Paste this into the address bar and press Enter:
 
-![Roblox Developer Forum now and as the old ROBLOX Forum](screenshots/compare-forum.png)
-
-Profiles are built from the real May 2012 profile page, with the original ROBLOX badges:
-
-![A Roblox profile with Oldblox, with Active Places and ROBLOX Badges](screenshots/profile.png)
-
-The plain screenshots are in the [screenshots folder](screenshots).
-
-## How to install
-
-You need a computer with Brave, Chrome, Edge or another Chromium browser. It takes about a minute.
-
-1. **Download** [oldblox.zip](https://github.com/strellarium/oldblox/releases/latest/download/oldblox.zip) and unzip it. Put the folder somewhere it can stay, like Documents, because the browser reads the theme from there.
-2. **Open your extensions page.** Copy the address for your browser into the address bar and press Enter:
-
-   | Browser | Address |
-   |---|---|
-   | Brave | `brave://extensions` |
-   | Chrome | `chrome://extensions` |
-   | Edge | `edge://extensions` |
-
-3. **Turn on Developer mode.**
-4. **Click Load unpacked** and pick the `oldblox` folder. It's the one with `manifest.json` inside.
-5. **Refresh Roblox.** Done.
-
-![The extensions page with Developer mode marked 3 and Load unpacked marked 4](screenshots/install.png)
-
-**Updating:** download the new zip, replace the old folder with the new one, then click the reload arrow on the Oldblox card on the extensions page.
-
-**Removing:** click Remove on the Oldblox card. To switch it off for a while, click its icon in the toolbar.
-
-### If it doesn't show up
-
-- Refresh the Roblox tab. Tabs that were already open keep Roblox's own look until you do.
-- If the browser says the manifest file is missing, you picked the wrong folder. Some unzip tools put a folder inside a folder, so go one level deeper.
-- If it stopped working one day, check that the folder hasn't been moved or deleted.
-
-## What it changes
-
-| Part of the site | What you get |
+| Browser | Paste this |
 |---|---|
-| Header and menus | The 2012 logo, blue menu bar, message and friend counters, ROBUX and Tix |
-| Games | Small tiles with red player counts, and a sidebar with the old genres |
-| Catalog and items | The 2012 catalog, item pages and Limited labels |
-| My ROBLOX | Three columns: your character and best friends, games, and recently played |
-| Profiles | Active Places, ROBLOX Badges, Player Badges, Favorites and Stuff, as in 2012 |
-| Friends, groups, inbox, inventory, money, settings | Rebuilt with 2012 boxes and tabs |
-| Character page | Picture buttons for the wardrobe, a Faces button, a button that resets your pose, and more hats and hairs at once |
-| Builders Club | Roblox Plus on an old Builders Club page, with today's real plans and prices |
-| Forum | The Developer Forum laid out like the ROBLOX Forum, with its original icons and colors |
-| Avatars | Your avatar and other players' in the old standing pose, once you're signed in. A button on each profile shows their real avatar |
-| Chat | The old chat box, called Party again |
+| **Brave** | `brave://extensions` |
+| **Chrome** | `chrome://extensions` |
+| **Edge** | `edge://extensions` |
 
-It also hides newer things that weren't there in 2012, like Try On, the 3D button, the shopping cart and events.
+**3. Turn on Developer mode.**
 
-## Settings
+**4. Click Load unpacked** and pick the **oldblox** folder.
 
-Click the gear at the top right of Roblox.
+![The extensions page. 3 is Developer mode, 4 is Load unpacked](screenshots/install.png)
 
-![The Oldblox settings menu, with Classic only and Dark version](screenshots/settings.png)
+**5. Refresh Roblox.** That's it.
 
-- **Classic only** is on to begin with. Recommendations show games made before 2017, and copycat items are hidden from the catalog. You can still search for and play anything.
-- **Dark version** is for night time. The 2012 site never had one, so this is a guess at how it might have looked.
+<details>
+<summary><b>It's not working</b></summary>
+<br>
 
-![The catalog in the light and dark versions](screenshots/compare-dark.png)
+- **Roblox looks the same?** Refresh the tab.
+- **"Manifest file is missing"?** You picked the wrong folder. Open it and pick the **oldblox** folder inside.
+- **It worked before and stopped?** Check that you didn't move or delete the folder.
+
+</details>
+
+<details>
+<summary><b>Update or remove it</b></summary>
+<br>
+
+- **Update:** download the new zip, replace the old folder with the new one, then click the **reload arrow** on the Oldblox card on your extensions page.
+- **Turn it off for a bit:** click the Oldblox icon next to the address bar.
+- **Remove:** click **Remove** on the Oldblox card.
+
+</details>
+
+---
+
+## Now vs 2012
+
+Same page, same day. **Roblox today on the left, Oldblox on the right.**
+
+### Games
+
+![The games page today and with Oldblox](screenshots/compare-games.png)
+
+### Catalog
+
+![The Marketplace today and the 2012 catalog](screenshots/compare-catalog.png)
+
+### Game page
+
+![A game page today and with Oldblox](screenshots/compare-game.png)
+
+### Profiles
+
+![A profile today and with Oldblox](screenshots/compare-profile.png)
+
+### Items
+
+![An item page today and with Oldblox](screenshots/compare-item.png)
+
+### Forum
+
+![The Developer Forum today and as the old ROBLOX Forum](screenshots/compare-forum.png)
+
+**Want to see whole pages?** They're all in the [screenshots folder](screenshots).
+
+---
+
+## What you get
+
+| | |
+|---|---|
+| **Header** | The 2012 logo, blue menu bar, ROBUX and Tix |
+| **Games** | Small tiles, red player counts and the old genre list |
+| **Catalog** | The 2012 catalog, item pages and Limited labels |
+| **My ROBLOX** | Your character, best friends and recently played games |
+| **Profiles** | Active Places and the original ROBLOX Badges |
+| **Avatars** | Everyone in the old standing pose. A button on each profile shows their real avatar |
+| **Character page** | Old-style buttons, faces, more hats and hairs at once, and a button that resets your pose |
+| **Builders Club** | Roblox Plus on the old Builders Club page, with today's real plans and prices |
+| **Forum** | The Developer Forum as the old ROBLOX Forum |
+| **Chat** | The old chat box, called Party again |
+| **Everything else** | Friends, groups, inbox, inventory, money and settings in 2012 boxes and tabs |
+
+It also hides things that weren't around in 2012, like **Try On**, the **3D button**, the **shopping cart** and **events**.
+
+### Settings
+
+Click the **gear** at the top right of Roblox.
+
+![The Oldblox settings menu](screenshots/settings.png)
+
+- **Classic only** starts switched on. It recommends games made before 2017 and hides copycat items from the catalog. You can still search for and play anything.
+- **Dark version** is for night time. 2012 Roblox never had one, so this is a guess at how it would have looked.
+
+![The catalog in light and dark](screenshots/compare-dark.png)
+
+---
+
+## Is it safe?
+
+- **Scanned:** **0 out of 66** antivirus scanners on VirusTotal flagged the **v1.1.6** download. [**See the full report**](https://www.virustotal.com/gui/file/928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
+- **Collects nothing.** It only runs on roblox.com, Roblox's help site and the Developer Forum, and it only talks to Roblox.
+- **Never asks for your password.** You log in on Roblox like normal.
+- **All the code is here** for anyone to read.
+
+<details>
+<summary><b>Check that your download is the real one</b></summary>
+<br>
+
+Run this in PowerShell, in the folder with the zip:
+
+```powershell
+Get-FileHash oldblox.zip
+```
+
+For **v1.1.6** it should say:
+
+```
+928501dfe28538fc1ca120e18000b6706bf330e97ee89cd02fb3916040c15d27
+```
+
+</details>
+
+---
 
 ## Questions
 
 **Is this made by Roblox?**
 No. It's an unofficial fan project, not made by, endorsed by or connected to Roblox Corporation.
 
-**Does it change the games or the Roblox app?**
-The look is only in your browser, so nobody else sees it. Two things on the Character page do change your avatar for everyone, and only when you click them: **Reset to Default Pose**, and wearing extra hats or a second hair. Roblox allows two hairs and ten accessories in total.
+**Can other people see it?**
+No, the look is only in your browser. Two buttons on the Character page do change your real avatar for everyone, and only when you click them: **Reset to Default Pose**, and wearing extra hats or a second hair. Roblox allows two hairs and ten accessories in total.
 
-**Does it collect anything?**
-No. It runs only on roblox.com, Roblox's help site and the Developer Forum, and it only talks to Roblox. All the code is here to read.
+**Does it change the Roblox app or the games?**
+No, only the website.
 
-**Which browsers has it been tested in?**
-Brave. Chrome and Edge run the same kind of extension, so it should work there, but I haven't tested them. Firefox and phones aren't supported.
+**Which browsers work?**
+I use it in **Brave**. **Chrome** and **Edge** run the same kind of extension, so it should work there, but I haven't tested them. **Firefox** and **phones** don't work.
 
 **Why isn't everything exactly like 2012?**
-A few newer things stay because you need them, like the search box in the header, likes and dislikes, and extra catalog filters. Some pages, such as groups, had no 2012 screenshot to copy, so they're a best match.
+Some newer things stay because you need them, like likes and extra catalog filters. Some pages, such as groups, had no 2012 screenshot to copy, so they're a best match.
 
 **Something looks broken.**
-Roblox changes its site often, and that can break things. [Open an issue](https://github.com/strellarium/oldblox/issues) with a screenshot and the page's address. Cover anything private first.
+Roblox changes its site a lot. [**Tell me here**](https://github.com/strellarium/Oldblox/issues) with a screenshot and the page's address. Cover anything private first.
 
-## Building it yourself
+---
+
+<details>
+<summary><b>Build it yourself</b></summary>
+<br>
 
 Edit the files in `src`, then run this on Windows:
 
@@ -116,13 +196,19 @@ powershell -ExecutionPolicy Bypass -File src\build.ps1
 
 The finished extension goes to `oldblox`. The pictures are in `src/sprites.zip`, and the first build unpacks them to `src/img`.
 
-## Credits
+</details>
+
+<details>
+<summary><b>Credits</b></summary>
+<br>
 
 - Made by [strellarium](https://github.com/strellarium) with [Claude](https://claude.com/claude-code), Anthropic's AI, which wrote the code
 - [2011-Roblox](https://github.com/Xammand/2011-Roblox) by Xammand (GPL-3.0), for old site artwork and styles
 - [Web Design Museum](https://www.webdesignmuseum.org/gallery/roblox-2012), for 2012 screenshots to compare against
 - The [Internet Archive](https://web.archive.org/), for the 2012 forum and profile pages, and the original badges and icons
 - [roblox-avatar-thumbnail-reset](https://github.com/Sobxdzz/roblox-avatar-thumbnail-reset) by Sobxdzz, for how the pose reset works
-- The Roblox Wiki, for the old logo, characters and maps in the pictures
+- The Roblox Wiki and the Roblox catalog, for the old logo, sky and characters in the pictures
 
-The code is licensed under [GPL-3.0](LICENSE). Roblox names, logos and original site artwork belong to Roblox Corporation and are not covered by that license.
+</details>
+
+Code licensed under [**GPL-3.0**](LICENSE). Roblox names, logos and original site artwork belong to Roblox Corporation and are not covered by that license.
